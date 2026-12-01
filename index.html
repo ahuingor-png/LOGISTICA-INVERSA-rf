@@ -1279,6 +1279,9 @@
                 </span>
             </label>
 
+        <div class="side-menu-section-title">Filas</div>
+        <button class="side-menu-item" id="btnMoverPL" onclick="cerrarMenuLateral(); abrirModalMoverPL();"><svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg><span>Mover PL de fila</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+
         <div class="side-menu-section-title" data-for="btnConsultarAdmin">Consulta</div>
         <button class="side-menu-item" id="btnConsultarAdmin" style="display:none" onclick="cerrarMenuLateral(); abrirModalConsulta();"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span>Consultar registros</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
 
@@ -1520,6 +1523,8 @@
                     <div id="lblQueryBultos" style="font-size:18px; font-weight:900; color:#10b981;">0</div>
                 </div>
             </div>
+
+            <div id="lblQueryFilas" style="display:none; margin-top:6px; padding:6px 8px; border:1px solid var(--border); border-radius:6px; font-size:11px; font-weight:700; color:var(--text-muted); text-align:center;"></div>
 
             <button id="btnEliminarTodoFiltrado" onclick="eliminarTodoFiltrado()" style="display:none; width:100%; margin-top:6px; background:rgba(239, 68, 68, 0.15); border:1px solid var(--danger); color:var(--danger); padding:8px; border-radius:6px; font-size:11px; font-weight:800; cursor:pointer;">⚠️ ELIMINAR TODO LO FILTRADO</button>
         </div>
@@ -1792,6 +1797,32 @@
         <div style="display:flex; gap:8px;">
             <button onclick="cerrarModalAgregarSeguimientoCS()" style="flex:1; background: var(--bg); color: var(--text-main); border: 1px solid var(--border); padding: 10px; border-radius: 8px; font-weight: 800;">CANCELAR</button>
             <button id="btnConfirmarAgregarCS" onclick="confirmarAgregarSeguimientoCS()" style="flex:1; background: #0ea5e9; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 800;">✅ AGREGAR Y APROBAR</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL MOVER PL DE FILA (zona Posterior - IL) -->
+<div id="modalMoverPL" class="modal modal-blur" style="z-index: 6450;">
+    <div class="modal-content fila-modal" role="dialog" aria-modal="true" aria-labelledby="movPLTitulo">
+        <div class="fila-modal-icono">
+            <svg class="ico" aria-hidden="true" style="width:26px;height:26px;"><use href="#i-repeat"/></svg>
+        </div>
+        <div class="fila-modal-zona">Posterior - IL</div>
+        <h4 class="fila-modal-titulo" id="movPLTitulo">Mover PL de fila</h4>
+        <p class="fila-modal-sub">Escanea el PL y elige la fila destino. Se mueven todos los escaneos activos que están en ese PL.</p>
+
+        <input type="text" id="inpMovPL" class="main-input" placeholder="ESCANEA EL PL..." autocomplete="off" style="width:100%; box-sizing:border-box; margin-bottom:8px; text-transform:uppercase; text-align:center;" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,''); actualizarResumenMoverPL();" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('inpMovFila').focus();}">
+
+        <div id="movPLResumen" style="min-height:38px; margin-bottom:10px; padding:8px 10px; border:1px solid var(--border); border-radius:10px; background:var(--bg); font-size:12px; color:var(--text-muted); text-align:left;">Escanea o escribe un PL.</div>
+
+        <div class="fila-modal-grupo" id="movFilaGrupo">
+            <span class="fila-modal-pref">ZPIL-</span>
+            <input type="text" id="inpMovFila" maxlength="3" placeholder="B" autocomplete="off" aria-label="Fila destino" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,''); this.parentNode.classList.remove('error'); actualizarResumenMoverPL();" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmarMoverPL();}">
+        </div>
+        <div class="fila-modal-preview" id="movPLPreview">Fila destino: <b>ZPIL-</b></div>
+        <div class="fila-modal-acciones">
+            <button type="button" class="fila-btn fila-btn-sec" onclick="cerrarModalMoverPL()">Cancelar</button>
+            <button type="button" class="fila-btn fila-btn-pri" id="btnConfirmarMoverPL" onclick="confirmarMoverPL()">Mover</button>
         </div>
     </div>
 </div>
@@ -2466,8 +2497,9 @@
         const z = (zona !== undefined) ? zona : (document.getElementById('inpZona') ? document.getElementById('inpZona').value : '');
         if (!esZonaPosteriorIL(z)) return false;
         if (typeof modoOperativo !== 'undefined' && modoOperativo === 'sender') return false;
+        // El escaneo ágil SÍ usa fila (Guía + PL + fila de la zona Posterior - IL).
         return !(modoValidarRutaActivo || modoImpresionActivo || modoEtiquetaFolioActivo ||
-                 modoControlSeguridadActivo || modoEscaneoAgilActivo || modoCDVESActivo);
+                 modoControlSeguridadActivo || modoCDVESActivo);
     }
     let filaPILLetra = '';
     try { filaPILLetra = localStorage.getItem('filaPosteriorIL') || ''; } catch (e) {}
@@ -2502,6 +2534,97 @@
         try { localStorage.setItem('filaPosteriorIL', l); } catch (e) {}
         actualizarCampoFila(false);
         cerrarModalFilaPIL();
+    }
+
+    // ===== MOVER UN PL DE FILA =====
+    // Cambia la fila de TODOS los escaneos activos (escaneos_compartidos) que
+    // están en un PL (campo "ubic"). Guarda la fila anterior y quién/cuándo lo
+    // movió. No toca respaldos archivados.
+    function escaneosActivosDePL(pl) {
+        const q = String(pl || '').trim().toUpperCase();
+        if (!q) return [];
+        return scansGeneral.filter(s =>
+            String(s.ubic || '').trim().toUpperCase() === q &&
+            !(s.cat && String(s.cat).startsWith('IMPRESO')) &&
+            !s.sender
+        );
+    }
+    function abrirModalMoverPL() {
+        const m = document.getElementById('modalMoverPL');
+        if (!m) return;
+        document.getElementById('inpMovPL').value = '';
+        document.getElementById('inpMovFila').value = '';
+        document.getElementById('movFilaGrupo').classList.remove('error');
+        actualizarResumenMoverPL();
+        m.style.display = 'flex';
+        setTimeout(() => document.getElementById('inpMovPL').focus(), 50);
+    }
+    function cerrarModalMoverPL() {
+        const m = document.getElementById('modalMoverPL');
+        if (m) m.style.display = 'none';
+        const sc = document.getElementById('inpScan');
+        if (sc) sc.focus();
+    }
+    function actualizarResumenMoverPL() {
+        const pl = document.getElementById('inpMovPL').value.trim().toUpperCase();
+        const dest = document.getElementById('inpMovFila').value.trim().toUpperCase();
+        const box = document.getElementById('movPLResumen');
+        const prev = document.getElementById('movPLPreview');
+        const btn = document.getElementById('btnConfirmarMoverPL');
+        if (prev) prev.innerHTML = 'Fila destino: <b>' + FILA_PREFIJO_PIL + '-' + dest + '</b>';
+        if (!pl) {
+            box.innerHTML = 'Escanea o escribe un PL.';
+            btn.textContent = 'Mover';
+            return;
+        }
+        const lista = escaneosActivosDePL(pl);
+        if (!lista.length) {
+            box.innerHTML = '<b style="color:var(--danger)">📍 ' + pl + '</b><br>No hay escaneos activos en este PL.';
+            btn.textContent = 'Mover';
+            return;
+        }
+        const bultos = lista.reduce((a, x) => a + (parseInt(x.bul) || 1), 0);
+        const porFila = {};
+        lista.forEach(x => { const f = x.fila || 'SIN FILA'; porFila[f] = (porFila[f] || 0) + 1; });
+        const filasTxt = Object.keys(porFila).sort().map(f => f + ' (' + porFila[f] + ')').join(' · ');
+        box.innerHTML = '<b style="color:var(--text-main)">📍 ' + pl + '</b> · ' + lista.length + ' folios · ' + bultos + ' bultos<br>Fila actual: <b style="color:var(--primary)">' + filasTxt + '</b>';
+        btn.textContent = 'Mover ' + lista.length;
+    }
+    function confirmarMoverPL() {
+        const inpPL = document.getElementById('inpMovPL');
+        const inpF = document.getElementById('inpMovFila');
+        const pl = inpPL.value.trim().toUpperCase();
+        const letra = inpF.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (!pl) { inpPL.focus(); return; }
+        if (!letra) { inpF.parentNode.classList.add('error'); inpF.focus(); return; }
+        const lista = escaneosActivosDePL(pl);
+        if (!lista.length) { playBeep(200); alert('No hay escaneos activos en el PL ' + pl + '.'); inpPL.focus(); return; }
+
+        const nueva = FILA_PREFIJO_PIL + '-' + letra;
+        const aMover = lista.filter(x => (x.fila || '') !== nueva);
+        if (!aMover.length) { playBeep(200); alert('Todos los escaneos de ' + pl + ' ya están en ' + nueva + '.'); return; }
+        if (!confirm('¿Mover ' + aMover.length + ' escaneo(s) del PL ' + pl + ' a la fila ' + nueva + '?')) return;
+
+        const ahora = obtenerFechaYHoraActual();
+        const cambios = {};
+        aMover.forEach(x => {
+            cambios[x.key + '/fila'] = nueva;
+            cambios[x.key + '/filaAnterior'] = x.fila || '';
+            cambios[x.key + '/filaMovidaPor'] = usuarioActivo;
+            cambios[x.key + '/filaMovidaHora'] = ahora;
+        });
+        const btn = document.getElementById('btnConfirmarMoverPL');
+        btn.disabled = true;
+        rtdb.ref('escaneos_compartidos').update(cambios).then(() => {
+            btn.disabled = false;
+            playBeep(800);
+            cerrarModalMoverPL();
+            mostrarToastEscaneoAgil('✅ ' + pl + ' → ' + nueva + ' · ' + aMover.length + ' escaneo(s)');
+        }).catch(err => {
+            btn.disabled = false;
+            console.error('Error moviendo PL de fila:', err);
+            alert('No se pudo mover el PL: ' + (err && err.message ? err.message : err));
+        });
     }
     function actualizarCampoFila(pedirSiFalta) {
         const row = document.getElementById('filaRowPIL');
@@ -3638,6 +3761,9 @@
         inp.placeholder = modoEscaneoAgilActivo ? "🏃 ESCANEO ÁGIL: ESCANEE LA GUÍA..." : "ESCANEÉ AQUÍ...";
         inp.value = "";
         inp.focus();
+        // La fila (zona Posterior - IL) aplica también en ágil: se muestra el
+        // campo y, al activar el modo, se pide la fila si todavía no hay una.
+        actualizarCampoFila(modoEscaneoAgilActivo);
     }
 
     // Check manual para ocultar/mostrar el panel "Últimos PL escaneados" en
@@ -4935,6 +5061,25 @@
         // ESCANEO ÁGIL - paso 1: se escaneó la guía; se busca su día/ruta/secuencia
         // igual que en el escaneo general, y luego se pide escanear la ubicación.
         if (modoEscaneoAgilActivo) {
+            // Paso 1 = GUÍA. Un código "PL..." es una ubicación, no una guía: si se
+            // procesara aquí quedaría guardado como si fuera un escaneo (el bug de
+            // "PL registrados como guía") y el siguiente escaneo se tomaría como
+            // ubicación. Se rechaza y se pide escanear la guía.
+            if (val.startsWith("PL")) {
+                inp.value = '';
+                playBeep(200);
+                mostrarToastEscaneoAgil(`⚠️ ${val} es una UBICACIÓN. Escanea primero la GUÍA`, "#ef4444");
+                inp.focus();
+                return;
+            }
+            // Zona Posterior - IL: la fila es obligatoria antes de empezar el par
+            // guía + ubicación (si no, se perdería la guía al pedirla después).
+            if (filaPILAplica() && !letraFilaPIL()) {
+                inp.value = '';
+                playBeep(200);
+                abrirModalFilaPIL();
+                return;
+            }
             procesarGuiaEscaneoAgil(val);
             return;
         }
@@ -5209,7 +5354,8 @@
         const info = agilInfoPendiente;
 
         intentarRegistrar(guia, info, null, () => {
-            mostrarToastEscaneoAgil(`✅ GUARDADO: ${guia} · 📍 ${ubicacionEscaneada}`);
+            const filaTxt = filaPILAplica() ? ` · ${valorFilaPIL()}` : '';
+            mostrarToastEscaneoAgil(`✅ GUARDADO: ${guia} · 📍 ${ubicacionEscaneada}${filaTxt}`);
         });
 
         agilEsperandoUbicacion = false;
@@ -6275,13 +6421,14 @@
             btnEliminarTodo.style.display = "none";
             contenedor.innerHTML = "";
             registrosFiltradosConsultaGlobal = [];
+            const lf0 = document.getElementById('lblQueryFilas'); if (lf0) { lf0.style.display = 'none'; lf0.innerHTML = ''; }
             return;
         }
 
         const coincide = s => {
             // Busca en TODOS los encabezados del historial: guía, ubicación,
             // operario, día, ruta, secuencia, zona, categoría, hora y bultos.
-            const camposTexto = [s.guia, s.ubic, s.usuario, s.dia, s.ruta, s.sec, s.zona, s.cat, s.hora, s.bul];
+            const camposTexto = [s.guia, s.ubic, s.usuario, s.dia, s.ruta, s.sec, s.zona, s.fila, s.cat, s.hora, s.bul];
             return camposTexto.some(v => v !== undefined && v !== null && v !== '' && String(v).toUpperCase().includes(q));
         };
 
@@ -6323,6 +6470,21 @@
 
         document.getElementById('lblQueryGuias').textContent = totalGuias;
         document.getElementById('lblQueryBultos').textContent = totalBultos;
+
+        // Resumen por fila (solo escaneos activos que traen fila).
+        const lblFilas = document.getElementById('lblQueryFilas');
+        if (lblFilas) {
+            const porFila = {};
+            resultadosActivos.forEach(x => { if (x.fila) porFila[x.fila] = (porFila[x.fila] || 0) + 1; });
+            const ks = Object.keys(porFila).sort();
+            if (ks.length) {
+                lblFilas.style.display = 'block';
+                lblFilas.innerHTML = '🧭 Filas: ' + ks.map(k => `<b style="color:var(--primary)">${k}</b> (${porFila[k]})`).join(' · ');
+            } else {
+                lblFilas.style.display = 'none';
+                lblFilas.innerHTML = '';
+            }
+        }
 
         if (resultadosActivos.length > 0 && puedeBorrarHistorial()) {
             btnEliminarTodo.style.display = "block";
@@ -6408,7 +6570,8 @@
                         <div><b>Zona</b><br>${s.zona || "-"}</div>
                         <div><b>Cat.</b><br>${s.cat || "-"}</div>
                         <div><b>Bultos</b><br>${s.bul || 1}</div>
-                        <div style="grid-column: span 3; text-align:right; font-weight:700; color:var(--text-muted)">${s.ruta || "S/P"}</div>
+                        <div><b>Fila</b><br>${s.fila ? `<span style="color:var(--primary); font-weight:800;">${s.fila}</span>` : "-"}</div>
+                        <div style="grid-column: span 2; text-align:right; font-weight:700; color:var(--text-muted)">${s.ruta || "S/P"}</div>
                     </div>
                     <div class="history-card-bot">
                         <span>🕒 ${s.hora}</span>
