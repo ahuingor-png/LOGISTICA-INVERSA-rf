@@ -353,7 +353,7 @@
 
         .info-preview-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--bg); padding: 8px; border-radius: var(--radius-md); margin-bottom: 12px; font-size: 12px; }
         
-        #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #10b981; color: white; padding: 12px 24px; border-radius: 30px; font-size: 13px; font-weight: 800; z-index: 2000; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); display: none; max-width: 92vw; text-align: center; line-height: 1.35; }
+        #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #10b981; color: white; padding: 12px 24px; border-radius: 30px; font-size: 13px; font-weight: 800; z-index: 2000; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); display: none; }
         .theme-toggle { background: var(--header-surface); border: 1px solid var(--header-surface-border); color: var(--header-text); padding: 8px; border-radius: var(--radius-md); }
         .admin-user-item { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px; border-bottom: 1px solid var(--border); background: var(--card-bg); border-radius: var(--radius-md); margin-bottom: 4px; }
         .btn-del-user { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239,68,68,0.2); padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; cursor: pointer; }
@@ -392,25 +392,6 @@
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-6px); }
         }
-        /* ===== Login (Acceso operativo) ===== */
-        .gate-titulo { font-size: 20px; font-weight: 800; color: var(--text-main); margin: 4px 0 4px; letter-spacing: -.01em; }
-        .gate-sub { font-size: 12.5px; color: var(--text-muted); margin: 0 0 20px; }
-        .gate-form { display: flex; flex-direction: column; gap: 12px; text-align: left; }
-        .gate-lbl { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; margin: 0 0 5px 2px; display: block; }
-        .gate-field { display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--bg); padding: 0 12px; transition: border-color .15s, box-shadow .15s; }
-        .gate-field:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,.15); }
-        .gate-field.error { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(239,68,68,.12); }
-        .gate-field svg { width: 18px; height: 18px; flex: none; color: var(--text-muted); }
-        .gate-field input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; color: var(--text-main); font-size: 15px; font-weight: 600; padding: 13px 0; }
-        .gate-eye { border: none; background: transparent; padding: 6px; cursor: pointer; color: var(--text-muted); display: flex; }
-        .gate-error { min-height: 18px; font-size: 12.5px; font-weight: 700; color: var(--danger); margin: 2px 2px 0; }
-        .gate-btn { width: 100%; background: var(--primary); color: #fff; border: none; padding: 14px; border-radius: var(--radius-md); font-size: 14.5px; font-weight: 800; cursor: pointer; margin-top: 6px; transition: filter .15s, transform .05s; }
-        .gate-btn:hover { filter: brightness(1.08); }
-        .gate-btn:active { transform: scale(.99); }
-        .gate-btn:disabled { opacity: .65; cursor: wait; }
-        .gate-pie { font-size: 10.5px; color: var(--text-muted); margin-top: 16px; font-weight: 600; }
-        @keyframes gateShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-        .gate-shake { animation: gateShake .3s; }
         .login-logo-wrap { display: flex; justify-content: center; margin-bottom: 10px; }
         .login-logo {
             width: 130px; height: auto; filter: drop-shadow(0 4px 8px rgba(79,70,229,0.25));
@@ -907,22 +888,15 @@
 
 <!-- MODAL CD VES: elegir escaneo con / sin base de datos -->
 <div id="modalModoCDVES" class="modal modal-blur" style="z-index: 10050;">
-    <div class="modal-content" style="max-width:360px; padding:26px 22px 18px;">
-        <div style="width:54px; height:54px; margin:0 auto 12px; border-radius:50%; background:rgba(79,70,229,.12); display:flex; align-items:center; justify-content:center;">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l6 4V9l6 4V5h3a3 3 0 0 1 3 3v13z"/><path d="M3 21h18"/></svg>
-        </div>
-        <h3 style="margin:0 0 4px; font-size:19px; font-weight:800; text-align:center; color:var(--text-main);">CD VES</h3>
-        <div style="font-size:13px; color:var(--text-muted); font-weight:600; margin-bottom:18px; text-align:center;">Elige cómo quieres escanear</div>
+    <div class="modal-content" style="max-width:340px; text-align:center;">
+        <h3 style="margin:0 0 6px; font-size:17px;">🏭 CD VES</h3>
+        <div style="font-size:13px; color:var(--text-muted); font-weight:600; margin-bottom:14px;">¿Cómo quieres escanear?</div>
         <div id="avisoModoCDVES" style="display:none; margin-bottom:12px; padding:10px; border-radius:10px; background:rgba(239,68,68,0.12); color:#ef4444; font-size:12px; font-weight:700; line-height:1.4;"></div>
-        <button type="button" style="display:flex; align-items:center; gap:14px; width:100%; text-align:left; padding:14px; border:1.5px solid var(--border); border-radius:var(--radius-md); background:var(--bg); cursor:pointer; margin-bottom:10px; transition:border-color .15s, box-shadow .15s;" onmouseover="this.style.borderColor='var(--primary)';this.style.boxShadow='0 0 0 3px rgba(79,70,229,.12)'" onmouseout="this.style.borderColor='var(--border)';this.style.boxShadow='none'" onclick="elegirModoEscaneoCDVES('CON_BASE')">
-            <span style="flex:none; width:42px; height:42px; border-radius:12px; background:rgba(79,70,229,.12); display:flex; align-items:center; justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
-            <span><span style="display:block; font-size:14.5px; font-weight:800; color:var(--text-main);">Con base de datos</span><span style="display:block; font-size:12px; color:var(--text-muted); margin-top:2px;">Valida contra la base de la ruta <b style="color:var(--text-main);">1001</b></span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-left:auto;" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-        </button>
-        <button type="button" style="display:flex; align-items:center; gap:14px; width:100%; text-align:left; padding:14px; border:1.5px solid var(--border); border-radius:var(--radius-md); background:var(--bg); cursor:pointer; margin-bottom:10px; transition:border-color .15s, box-shadow .15s;" onmouseover="this.style.borderColor='var(--primary)';this.style.boxShadow='0 0 0 3px rgba(79,70,229,.12)'" onmouseout="this.style.borderColor='var(--border)';this.style.boxShadow='none'" onclick="elegirModoEscaneoCDVES('SIN_BASE')">
-            <span style="flex:none; width:42px; height:42px; border-radius:12px; background:rgba(139,92,246,.14); display:flex; align-items:center; justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8v8M12 8v8M16 8v8"/></svg></span>
-            <span><span style="display:block; font-size:14.5px; font-weight:800; color:var(--text-main);">Sin base de datos</span><span style="display:block; font-size:12px; color:var(--text-muted); margin-top:2px;">Solo escanea y registra</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-left:auto;" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-        </button>
-        <button type="button" onclick="cancelarModalModoCDVES()" style="width:100%; padding:10px; border:none; background:transparent; color:var(--text-muted); font-size:13px; font-weight:700; cursor:pointer;">Cancelar</button>
+        <button class="repro-btn" style="margin-bottom:8px;" onclick="elegirModoEscaneoCDVES('CON_BASE')">Con base de datos</button>
+        <div style="font-size:11px; color:var(--text-muted); margin:-2px 0 10px;">Valida contra la base de la ruta <b>1001</b></div>
+        <button class="repro-btn" style="margin-bottom:8px; background:#8b5cf6;" onclick="elegirModoEscaneoCDVES('SIN_BASE')">Sin base de datos</button>
+        <div style="font-size:11px; color:var(--text-muted); margin:-2px 0 10px;">Solo escanea y registra</div>
+        <button class="repro-btn" style="background:var(--text-muted);" onclick="cancelarModalModoCDVES()">Cancelar</button>
     </div>
 </div>
 
@@ -989,57 +963,6 @@
         </div>
         <button class="repro-btn" style="background:var(--danger); margin-bottom:8px;" onclick="forzarRegistroDesdeDupRepro()">Registrar de todos modos</button>
         <button class="repro-btn" style="background:var(--text-muted);" onclick="cerrarModalDupRepro()">Cancelar</button>
-    </div>
-</div>
-
-<!-- ===== RE-ESCANEO DE RUTA EN OTRO TURNO ===== -->
-<!-- Modal 1: la ruta ya fue escaneada en un turno anterior -->
-<div id="modalReescaneoRuta" class="modal modal-blur" style="z-index: 7000;">
-    <div class="modal-content" style="max-width:360px; padding:26px 22px 20px;">
-        <div style="width:54px; height:54px; margin:0 auto 14px; border-radius:50%; background:rgba(245,158,11,.14); display:flex; align-items:center; justify-content:center;">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg>
-        </div>
-        <h3 style="font-size:18px; font-weight:800; color:var(--text-main); text-align:center; margin:0 0 6px;">Ruta ya escaneada</h3>
-        <div style="text-align:center; margin-bottom:16px;">
-            <span style="display:inline-block; background:var(--bg); border:1px solid var(--border); border-radius:999px; padding:4px 14px; font-size:13px; font-weight:800; color:var(--text-main);">Ruta <span id="rsRuta">-</span></span>
-        </div>
-        <div style="background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-md); margin-bottom:16px; overflow:hidden;">
-            <div style="display:flex; justify-content:space-between; align-items:center; padding:11px 14px; gap:12px; border-bottom:1px solid var(--border);"><span style="font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted);">Registros anteriores</span><b id="rsCant" style="font-size:14px; color:var(--text-main);">0</b></div>
-            <div style="display:flex; justify-content:space-between; align-items:center; padding:11px 14px; gap:12px; border-bottom:1px solid var(--border);"><span style="font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted);">Último turno</span><b id="rsOrigen" style="font-size:13px; color:var(--text-main);">-</b></div>
-            <div style="display:flex; justify-content:space-between; align-items:center; padding:11px 14px; gap:12px;"><span style="font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted);">Turno actual</span><b id="rsActual" style="font-size:13px; color:var(--text-main);">-</b></div>
-        </div>
-        <p style="font-size:12.5px; color:var(--text-muted); text-align:center; margin:0 0 16px; line-height:1.45;">Para escanear esta ruta en el turno actual, elige cómo continuar.</p>
-        <button onclick="elegirAgregarFaltantesRuta()" style="width:100%; display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; border:none; border-radius:var(--radius-md); background:var(--success); color:#fff; font-size:14px; font-weight:800; cursor:pointer; margin-bottom:10px;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Agregar faltantes
-        </button>
-        <button onclick="elegirReescanearRuta()" style="width:100%; display:flex; align-items:center; justify-content:center; gap:8px; padding:13px; border:1.5px solid var(--danger); border-radius:var(--radius-md); background:transparent; color:var(--danger); font-size:14px; font-weight:800; cursor:pointer; margin-bottom:10px;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Volver a escanear desde cero
-        </button>
-        <button onclick="cancelarReescaneoRuta()" style="width:100%; padding:10px; border:none; background:transparent; color:var(--text-muted); font-size:12.5px; font-weight:700; cursor:pointer;">Usar otra ruta</button>
-    </div>
-</div>
-
-<!-- Modal 2: confirmación de borrado al volver a escanear -->
-<div id="modalReescaneoConfirm" class="modal modal-blur" style="z-index: 7010;">
-    <div class="modal-content" style="max-width:360px; padding:26px 22px 20px;">
-        <div style="width:54px; height:54px; margin:0 auto 14px; border-radius:50%; background:rgba(239,68,68,.12); display:flex; align-items:center; justify-content:center;">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
-        </div>
-        <h3 style="font-size:18px; font-weight:800; color:var(--text-main); text-align:center; margin:0 0 8px;">Se eliminará todo lo anterior</h3>
-        <p style="font-size:13px; color:var(--text-main); text-align:center; margin:0 0 6px; line-height:1.5;">Se borrarán <b id="rcCant">0</b> registros escaneados de la ruta <b id="rcRuta">-</b> y el conteo empezará desde cero.</p>
-        <p style="font-size:11.5px; color:var(--text-muted); text-align:center; margin:0 0 18px;">Se guarda un respaldo y el cambio se refleja en REVERSA.</p>
-        <button id="btnConfirmarReescaneo" onclick="confirmarReescaneoRuta()" style="width:100%; padding:14px; border:none; border-radius:var(--radius-md); background:var(--danger); color:#fff; font-size:14px; font-weight:800; cursor:pointer; margin-bottom:10px;">Confirmar y eliminar</button>
-        <button onclick="volverModalReescaneoRuta()" style="width:100%; padding:12px; border:1px solid var(--border); border-radius:var(--radius-md); background:transparent; color:var(--text-main); font-size:13.5px; font-weight:700; cursor:pointer;">Volver</button>
-    </div>
-</div>
-
-<!-- Modal 3: agregar faltantes (muestra lo escaneado y lo faltante) -->
-<div id="modalAgregarFaltantesRuta" class="modal modal-blur" style="z-index: 7000;">
-    <div class="modal-content" style="max-width:380px; height:85vh; display:flex; flex-direction:column;">
-        <h3 style="font-size:18px; font-weight:800; color:var(--text-main); margin:0 0 4px;">Faltantes de la ruta</h3>
-        <p style="font-size:12px; font-weight:800; color:var(--text-main); margin-bottom:8px;">Ruta <span id="afRuta">-</span> · <span id="afResumen">-</span></p>
-        <div id="afContenido" style="overflow-y:auto; flex:1; margin-bottom:12px;"></div>
-        <button onclick="continuarAgregarFaltantesRuta()" style="width:100%; padding:14px; border:none; border-radius:var(--radius-md); background:var(--success); color:#fff; font-size:14px; font-weight:800; cursor:pointer;">Continuar escaneando</button>
     </div>
 </div>
 
@@ -1185,30 +1108,12 @@
         <div class="login-logo-wrap">
             <img src="data:image/webp;base64,UklGRlw8AABXRUJQVlA4IFA8AACwuwCdASoAAhcBPjEYikOiIaEhJNh40EAGCU20Hg1SqTE+dslNM/wUyzq5H1UPrP5U/mB8uVR/qn9s/N/9y/+H+T+Qn+08xOevKG8k/O/89/Zv8v/6P718wP7X/of8Z7gvzZ/qvcB/hH8h/u/9d/zP/R/vP/////1Tf7H+5e5f+xf5P/s/tV8Af6H/Wf+f/hf3w+XL/Zeo//F/6H8o/kC/qX9m/9PYG+gF+2X//9m7/df+//a/73////X7Mf6l/nP/b/ov91///oQ/nf9y/6H7Z////h/QB/5vUA/73qAf/b1r+9X9e9YnxT6tf2n9ovEx9R/YP7T+yP9v/73+f9rf2bxL/in16/Bf1H9pv8H+1HzD/mfHP41f4HqC/hn8m/sf9x/Zj+5ftp9FUDPlR9b/t/yq+AL1i+af4L+9/4v/gf3f91PbH/rfRn7D/6D80P8B9gH8//p3+N/u/7T/2z/3e+d4FPq/sAfy3+w/5z+9f43/lf4P///ah/F/8b/B/7X/0/6b2lflf93/5H+N/1P/u/1P///Af+Nfz//Qf27/Q/9//If///t/d77Of2J9i/9a/+5+f4z0oF6Wn5Yvdu6T4iytmlBb0DrVJ/AWOTs9N1JvkShwj2saf5+TqNAW2wel4ZS7OSsBpvZ2GlSlEUOrwci2X1XUPC7N11POR/Dywe4vS376FiN1vjKi1rrPJndn6NilOpHb2T8y4w//4ObJrqx2bgM1dwtsjqomIfyc4MoL4yKEgygcTjQwQcNsfZAZXqjrIekayez1gIKPRf8AAQeBtjWTII4VhmJPkj+in9Xt1zC/+DD7Cqm6fSvguhdJy3KNliVYFHO7EQa2hcQwhD9sO2HEltBGf0qrTcY3fZ1YzKwWdOBk4t5ELviqXuUP2kGeopS7/HEOOA6XfoSZfIFYh7Elvf7k/o19fzzgXuEpLMATMjWJXp1bCj2RhiLOfFMtuh1B1vy5dgpRr+MTiWIZPu4BzbROy0C9REgqXfpCMQtl8lbaf/OY0p3JpaDApaRMpCWDc+AAVH1pF2pSXJzCiwQVl6KsZg7LSfLWfC3is8BqnG5LHJFVgaHlr3pRY81p0iK/VcBxftScZXiI/oHGIwLWaBDnE6eaJrE8GQB3/IcRxNXwiJW4MZcI0WRkXLaHB4WGax+3cwGEpBFhWNG32jaMwBmw3ZCZuPqbktcw+x9lG02tSUr/si3pf81xTm/sbT2XKNjeIKFQQ+vmCJjgMMwhKSPfUvntNLIyU3j1jLMWmrSvimbzY+nWdNuB8LQgc6pumzjg5ZCinRphRTjwM+Csjl2zpwnUKF2pEW4twpqa4PG9YxpNFsz/fqbs8rZGkFy5B3RpB11Dwz4VtPKvuoAsh9vNn2I90+KZngPeqA0iDVQ7JXb7bE/Et68ewlG7/aW+Y/Zh42KgJU4Pz4PvRQUpndgx6xC3GAIol2UeXlq3jiwU/TqELwme9/ib/rIaddHoCNrVPbaWI1NaoKx328HWYfc5bgmA47PyH+yWcmw0fLKEVlh5a77A+oGB95voOrI2tIq1yAM+qkarQwD2laNV0QhI2ibiQGtRjlntJZHei0Exp9ByKN0L6qdvzmtjgRqtk+vUebLk8NA00Y/4V1trXWh/RRUHLWnSpxL2xZSUxo18xxE0iE8a5uKxC3ksnvpBwSaycmbE9LNHoyDdSXH6biHPpPZ3vhra1FyBPEoLHg3dVytg0pgfnub5OSVv2tkMz/PrQcXNOvl93HKfOLu7+HSkNtlQ5E0ySqjzguDFzymjYhYb4gHFIq81XOQf7FDKRyOrr96hKCPZDt70PV7qvM3townLjtFZlpU+w77059NDVsY/KXpldFET9pBzCqN2oJ4l+n+DAc2jHt8kMALayhdrpni0g8Twm9SQTYu4bgkOdrQ/hQn2sp2hLo14mtgyqWR0P+OuaBdbplPpNrQS6oJVz1s+7xuK9TAI5zGnUcfrBsWK8gfWyR4ex1V5va8Dgbq7e1fnoHA3ocLi3pgAAP7+jlazZshAbn+Dw+uB06ShR7RN19uSmq6khUX3cjcKCCvPbfk9iFQ9dO0IBvGn527gbWmryaWBQBT6b8eOW4JWedBxuM1Qa2wrcGryHe8jYBqyz79O8vBAlboFahSC5EnJFwomCHKyLIax1rU2DSE+6NobMBPPd+14LJoXPIKUjepEeAqDl8qcoF9pXVrIOY/lQnOvTZSGBKvD43M5xZbcvcZstvZi0IdEW55Ymvjkw8ca40rSgBw8ADYz5LQyPGLqimJ525KbYI4wO8yROyO1zxuDEjDezSb/VdX9Yf1a+HchhyZmgiZcZw9uHtwwgzUetiic/3+J6D84hBRLXcgV4qKBR4v3/Eu/231gDij4LoyvNBh0nHHWS6fE4S8XV+j1Y9EkDskoaCKFsaxzbvcnivDEB8Wtt8FGGc5YS8nZuYcty/x4OyQkdkoffzLOclVUR+DnWKmSbmAQ0WmREtV6Ot0aEXx7fxnX7GKy3vAzRlhCI2bOHGJgkA583rJRak1OkE1cnjdJiY/GvlVHgpe9b67OXzYr/4eOj96N5aMpvuoMczno7jnGRbZg7Fo/Ptp9/ZzrNK7nDx3fxVSzYmEvg4MdUQYwJDm7Fn8ezp6A/Bl42m9ibSUmkh6kzCz6J/T83oifxZsLRt6VfFbA0cpwiN5hEqbwQhQFKXq0gWHiWmjBPAlUV0+agWUwmEubeUiE163ixAL1LN+1mVprl6nw3uzUjYNVC3mfBmLzSuPrn7mfVXkQktZc8+GszagTsKT/StZXKmD8m0Fu+s13sMjs5xhetD0PivJi47eDyHzn2+T0kDs7MNNbrFclYjo2VU6DaiP9lIhOf6pp9b7Ukre2xe7kqkGOA7r4OgSpDC/QA9O/CJRt/BEaz3EVhiEsqAykUQpLaoAGD8PCa6yvwkgqIY4Tc36ZmKrUa9DJcAputUcBCZLiaT19bqrbtdporb0H41tM9iobGx8q9cqjpx5npEeoieTfoWxEMZKVjRnnzmzjAg26dJwLMu0kgF5yAaYI6GMK7pImdDQWJnLiV7kYIGnmCoVDHP/f/oFuGDQwdSxL43PHGURYFavH4vbVdYE1PXwXnX0Qgzus3IlVvLm4mSihvzAqL6NktMmops3xPQs7fZmsiMvRDqhPIVFh2x+hEd8pmL8jIOzqi8KdJUypsynQZ/uhrKHvuI3Iy7IMF1UksLF0qzvblJl8/kDRW8/dktsm1xvbxOs8DnfU1gtxUOvc8W+sx/DUvB8ekpLogan0x30F5gvRTTmvw6j0X3UdMGvm7TInimzzFYcs3QYrCmy0D0OYn8mJ2jnezTMcMb67LeTBXu8gS+pRpjwXMc06zg8RC9dWB92hZDREs7PiC6ze9hnO6NzJ886qQtNPayf4f4NYUDkXu8GBc058s5HCJueSHlyYtmY0ZA4BV67zsezYDFi1F3fJ7yoehOTmw0B6trK1yh8nNs3aDWnjtJkuAHq5p3Yb+UEm8HBT4J1X+VjBYRjwMvkDkOX4AamJBk/tKlA6VN8FGtonubgpbYMKqpcknxP4j4+peaozw/sZKQAwrHU2PtX8Qpwo21ScQrW1gGrOdGVwAgzCtWbe23PNUySsWuUKx2G1ImA8bsjt+GZwGCQCVCMaLU2S1py5DOrbDlKJZueirAgFSIDVL1NNjA2cwGdx9KzzWCgnHba7ugbj7lzI4hvVKPtUP/Vx76JkAD9Kc0sXiw6NKChEreauMKlNgPjCzNXmAiMzHJxcYGpH7QTNDq6sAglWF8ytN35M0/HOIByCTPoU8A9rCv5WGFGMtl52CwPwYr1H5Zuasvyu6p5q0qryTpNDHcd6VuVilAmteN5L2bs0gURGaf4v+s3rDPEBpFUrdxv04CEqs8fV6P+C+iAKRevXJq8Zwb3dOSbbVFEaK9y0esR6vF7shirb3Oz1M/E9C2uIui/U9Akhe9C/hKIIYrNY5gaOxsX2LzPpX7vLbzgZ/0pE+OADv8qBq3PV3WLza6Cu5TtkEgGNZ7irU/RFLwVU2ohFCalHuXJdGfXvEjmWtAYq69Lsj6SWjRS9AqLsbWJxuzg3V349vqcaDTRExCgZmS9ULeinj6BBlcViGW3vPxHilndv7NyH/rk/Jwexcr+T2f8WFUQ87iW9xAL0xmyuxBCbB/03NYQuo22W9ELyF61nZGDRJKtO+cnJggF954Ve5uIeWyX4hrJFFt0E9PMEDfmcYYdrVCO/wEb5jomZjBT6lKOBk/9zQyAcsBNuETicek6+ZBi+OflJZI7CFAUxLWgQiYHBdKN8tOka3a9rd4OVWFM0ON/lbuJEsDsgJHt1la0BkUhegS4X02taoYxnzchdh00dg7KxMtQUgyOmltBXvOGNmNs1R62wbjU/JQANOyc/R2Yi0Rv+tuk2iM/51RqACgWHIwbe3laa1DdtzVlWq24HvINg0FJmBBOlsrpqjL8dY2nWjBESVgaEPBcHgIwEpEmTP4YBe7WYoMxS0c6feWUbkYZjPof4zmmC877pfafStCp5opmU3kBtX2Nw1zoh57K0NjTovBhe0NGvDIDuHhKAvVfSYW5NV5S5caLscKB/pdgwYpzBf7E0gPs52a1Q5ih+1yuT+1ExXhSjzsO68B1BvNK+/3P2dI+q7EEAB5uWSTrtD6LFuWpK3W+Gtxoem/9+ohKOMV5yhDtMkTX/hXvfx0AaqL+sMiS7C5qdiOqUIsxNhbCzpLz+P8vmpFDgG+77RdhY6nTkA+DRPzS6fvunVZy8Hnf3RQ3zQWeHhPDYjKd9LSBolv6wSNsmwkZ5bp4Zcc1LdnjxGjzaDuCN2L2dcPNcU+JridWaMkoyQI16HVr625cfDX1fGO3j6v7IOwR3DxrHNRfRZf7vC0tWu9oWDzHAApqS7KM87I4QFTPddiXGyUpHiuJc/fE7+mfIdifiW4XxyMerJwoBwVSSYuN+VLb0t3G5zNVizy2v9yliwnHYIqYsIGvpuzT6+0zrN+7OQZaNTJN3pvRx9Ec/+uAd1JiZsxjHZqsC4rMYoqvtkDkjdpPhEnoQEm++kzLBZ78VXTRRwOmiw5GbmhQ0Qm37jWJzmri/iqVwZf0MUZAkhlPsH9VbDCVDR2EzTQshEzehl+5m3C3PNl4w94+pX0QX5sMdTdTmmqV+QdTcgT9jbhqQ9eEYx/i1UTzXrd6chFSVUKml8Lf0pY2W1zkoMdQXWWHqaQBm25ou6SI6aqUQs7dHIOGzw9jQh32iyR0MslMtA7HOg9c96EKMocKw+Po49xcd5ausI55uUTJlkXlJL1TqjEhQ3sEghZnnjmFiFXWkrnLu2UmKRvV9bhZW1+jMYwXfA7nd3dhg3ERpZlPCy+hzNTwPZWMNoJJ2HfJ9Zpb4l3KvFt+1FvkFSRIJR0xC5AcjqHR6qC+9qGc+jXzbCAArIj2QBiv8N/+rZBY9B7vitDtWekWYgw38Xyckdhd3RcZo76AxhY1je2C5MWMpE4n/Qq7kfoOprNDw1euuZpk0+2/azlwRNgT5UcUU2fAq2rDnad07d7GxX/O2Swd3roc2AymlkUqsjOYHuEmJmU1IpwVd0wIpD2kFObUIeS5DoMXvxRJDnp8aO8LI7sE6RdrsPd7CylluYkXNCju8tiqtty8Sv7TwD5YGVdw4Hnm9RD1JyaiRXxvjU2P/UqtF+NAe0x5nJIFvJNx9UUO/rlBWjoNmSdh7R3HAqU3x/Ih2/YW2LZM4HTT2DEKQBMGk+sxMQCdsYLxgn+thUkMuFOebcsLrT/aHhK43j5Z1Hbp68eH0snNpEVDI+FSLXReHgw0oUOC1ZS4xDS1cd4Qfkonw5KY8vzE5c/nh/0FxSIitairELyv9+P2HCdd5R/RJT6JCRqAGoP4oLlZFFU6FUEXcwqWKLp1vYXhbApZRix/gpRriBjMKoOf0Ne/44zjNOVeLpbIKedY/vMUphY+D7XuAmoyZk6SWQZqPm3sjuQEnB4b5OyhY7ykUuLUfXB+LuXZNkU38/rqy8c8A/P3jVNca+1vnUM1HGswkOdBjdMAV/sQGpjsDS5EgJKKmub4n3HMuDI5IdhgNiMRlP1+12ZjuzTiKAoCFz0mjm4lBOIakce1XPaTFql0pTMLZGd1u8CuGO0Mk8pBaD/T4jaU9WGoASOWESYqYCtAYxtsd+WUbHn0s+BdWvtHCcf22wxW6wDgkx8tBIo4bgkrVqdmhfw4YAg+VOOY+RuTq/9N+GlGHvkKKqMkA/AYV/dRP/4wKZTYEptxp9M7r6IX5t4iIHhGA8MKjN+UOkomvNlx78KqC5CWFPc0TIFJH3G+3n0OAlh9KGZ5WHdpZCkD/QEhHL9X4pd/GTkEPZkfpwIMFJlb6qcd6TDmv4p3mfFKrDMse3hYZCMgK/q0R1KNwUP0xLVyAjUTVgsivrTdiXe/+zp4GcwxMMp2QD/3Alp7juBPQQGdw3wj72PLFDyLMNMypJsJngxoP9NuaFKcEUkOg3SSMs8bjF/+b6Z+PZIUHpbCnUTGQ5737T/1SDF3RaDz1c3pnqoLy5BQzFyzX/ik/wQEQgdFqJvxhuAZTTpoNgb4TdWbvTc/5SERGvclBqVKbyZtiSt5ewW++fInjF7OmvA0LYu0kt8aqK1726WsvymhgugPcwDOkgeOxyBQGsh2khYaWgXjL683KNV+r12uLP2z+7qWRPo56DWgbRJ5JHbA1UE2nJiVutSSX5XbglMJyXinJ1N1d/k5tCQ7ci4HgdXPg+zQpqRiCpvM2vVZCLQqfsu+bCWF7/FxI3MRmQJSyHpDfE3usDFzAPYn38oUDldrCImZb6RWxhJxcRT8RqTUpmT8uyoCcSjFU2a8cXDqKN5XkLJvX72IcXtx7D0QUiD4KKvqgwB7eB6kYpxRh0vH3DDfdWNGkox8WViUz0bsbi2LZUF+6078RhsJlbr6llgTab6mDpjaYlhqz87VBTCONs3xgzi3BpjwhZZMuoRys+1PS2iK3rLioIeq6gT1Eq7AWEtgi6VB5zxFPpLtuvxFhNCR/5IOXhYD3JwIIUAifToaRhRJbRQ96n29lhP075gRvraJcZNrwVnLBZ+Ld3pgHTHjlVmvY6Oi/BXU1JBexr/QtjHI5WM0QJPOgiTxleYn96ffkDRi71kgIuK50rUaEoiR8I70GopqS31/Y7kXlO26jJp82ZYmzPXSm4uAkk7b+RtQKi+i9JW03jBcSQt2fHvVmKt1th176xP4SfD1BAJXixsklQ76muVIUqsO8Wa247FHTF+d30xrFBNchJaTqVTKelOXP3JrCHUyBGWdPiILO1vNplPOxPPfmwQG8jvylWLaaWC8SidzRb1DIKNOWssGHn/5JBykqQQBDxTTMplkbF8M27eXEfHIz/+u+PUPoRzVceLWZeiFnXB73G+irRHyWLSHvKIYNCiG5eG8Ybgj40F83uEerEcpWl0Sa5AYcXuPmvL80IDsLo+NmtjVvnhRrZrNqsT3bLunlBGWYVTlEXcgzBTneP3wXMFp5cyOtrwkLoUhx0jj4gXC853nfDrh1ws6UfVe/L25Jb+4D/9IQw8RatjbhLFNULdWKEXsHdy3hXr6Rms5xou9A0WOZo/xqq4pV4yFkJK7h9ab/DvGdcgWrX0r7CddCreT9PXYUA1JqUwB2betQsu8AuaF2ZpzGK7CC+MkuKlAAkpuN6zVSJtW4eSVgnXnsQ22gygzNBtcKHkZVMPAT0zkI67NuDD+L+QPjLzzNMtFLl10pa8FVw5lPIu2WR8FAGvjTfkmiAu+U+jBE+41DO6HCTzmoBdLe0wRY8q1XUdczOkg7d2gdmdqw3SJovcW+GuwiaH27Hws3xbEdSiidzKKHHZztdz2E+jLmqQbwia8pMNe2kfqpYLkKSILTj/8vC/AVES1LGbK6g29kF26RKOCtBwYXGXk4gzN7+D4DuGURdygoiNn/Np4xO3+MGw0N6jgeMlE2fLrjGVurtrJiB7JuYayUEEDZLld85K2nyS89SD48CIRseHCsysM/GSz8kSVpgCdbBNWP9KF810lGyHddu5NHDNlXXcr9cOg0AF5+FDrafTEs3u6YGMzT/8iT6aKDwqmoY/2tOfO5kT+mERxL6KmhrHTV4wH1fLPpy2vosImE0Mbf7vNy5GE8EuySwzzsNlgDXuKe9RFOAoaMzMb+yZUo+B4EKNzSYa5CZGBNzrrzKQzIFUCLXcprjXmHT9zgQjkt69PzSpDWaKBQJdbetz3augEPwBTw7To1xADdtpdBVEyIgQWrF7XoS6yc53nF9B2UOTABCVkDyZjXErTDOIv3MXRQ3Of/D3rXhDgbtzq4kKsw9/Yq38Fk4BOP/x/WQWd7tAroxZLhZ+7C9NPLrbW+KNxUs8qd6dKjlmEPs+KCLR6B/BGHJQ8vSdWzy9zuzi1dnCzPuQSjfAhGeFOiDrkj+xUh0e+CPGajrK9+6uIG3UOI7ngJsqvwm9CyakPiHyTN5ut7MMGYYbCtw9ibSwBBfNGDPhuAq07d/OyG0OCQeaAUByaaQwcFw4RF1Piyaz0GlLErqrGOxzoy+UkJrm2r9LquHCbtS2RsjqEaWUF2CTWp5tZdrWfIkt+QA5GQqQCzUpnRHMZLABVjpScrbedkYAPY3699yuWV5gWSYKYerWRfpVtUpiul5pM/7C4KhY0haDynLz413ZymMoqeXL5yPMfSP18fIkK9PhQX4SuHQKPKR/4SwDR9OWTFp6humYAnWce/FuLmBtsaTvaJ4CVhFybPCUdrSiC1Ym60tynPJE6ICGwxm2pT/ICjo/yGVblEux7QlhvVpgr0b4Fs4IIrHluOm6iFQqSCnFpUa84QsKwS4L2RSDvo7Oq8sH0M1F0mUpTGCJ2+p+2nwgPS7xOcoze+cSynUIGfaTFMdfpXQYiTiok0KXaeFPdXekrMCwDt/xo3yPKNC5kg/036LYz6ixAmRjJtvrtzgoM8tdruoxiQGeIRIoXkVxT7Ncs39Hk4yOOpAzfjlf9DGSGTWwb1eRc5bK7TqJUMENby8ROGTZPGIR40TZfiquwblZtbhCxIVHjV5nzVA9rM1mQQuaNI+c4EQ6KjN61dHUlQmr/9LW3fr9HUA5GSGGNvu+32M8fAIllDI8fQ2oCGEPgnugO/n3YiSG6ZswT/6iacT4AMot6z/VXT4Y5q4EbZ/mw2sFlMQu54jNVQGTQRRLYq2Ch8VJa/gsj01ROFRS0Z9ATNzynR+BerSJNfT84QlCdBtCMQ1kOeE0NYjfm2clFaajzp9Xa171QOUUkLJQcgD9KqkSVlisgUUxNkcce5GEfa424S47UtAt2z2jVGtnlCE+pMeu2+AbFL5JEtrfGXhe2KFYLip3X0Ja816F+IvfLg9KQDFgaZrAMw5pyBGn1DnUyRlgM+FF0mZjPRNkff91r2Iw4BJeXwcO/B7qAjxIQ/h8o4/yFJlwRt6+ojel8hx6O027JZYtv8lGMp6PKFzDuiBlbyA1fkc9ZuXItYBqVXV7lMFAGyteHbenJnvliTAF33rLwr1d8NX6ZVw73wcEFOrqLP6DtySfJjNVWyTZWk6CkgfJH+TbGYR+V21ir+6GGN/cR5WzeUMCP3tnSGkwuDKl1yA5/EbI2OEYJmZkvKWRLYIR3oMD7Y2Kux2DK014iykgL2KOpd4ililiQV7HIsUqdaSciiKPGvJHFqziKF1qBQM26EIY0fPO+8Cc9Q5c9tor34ijJtTYfaykSWv/LOgRhVTFxnk2g89CYLPeDaK1EkauqZXJRe+sB7IgSBEE6RCGIJiIwGrhjfuip+Lq2xOedx/S7yhxnhbeE0vHtY4qyoPcmnoZvbwQBnEVO5Fz/8pSIStkgbKMHcqXf4k7S0stDUWsYiHZ+85sagP6XOMAL6F831bpeabbatdUDHBsA7B1F2KklPFmXRkY93bpc1FHR5gtNWdGays9CWzJJHeh2dkoIqiw7f3DN1dZd4oL/nJpEG6N1TfHtCMfUdK0hGj4fP++NvgoDGpqY2CYa6rTVhoGdAm0xBObQx8vQpt5VQhB3IxGMthvt2OHPeOwWbDsbujAnXJCZRnw6nG0McnYweBtxWCmBGICbVEIg3PvnnirG+9eCvSdQsYnnNkIEN3FCCYVPzqUbiyQhEXYpOQzMqhGZBhJ10222QIJD2G+kklfAy0gY2s55Ybtf5x7UWXQCHG0ZzcJ2wmTH7oW/0+UMzZc0WYIqa95FrkUpXj5Dd4kMTKMLSzgOsivfU/dhPrc16Py5ttYg/+QWWgoA3/ZAyMK7fclF426BETjQzn/LWyLKMlkMUmH68xxSCvv5r9MbouODZ0nsSMuVhaJ0ZUGmaHVDB9ec4LdTfg4NbyOMD8XYtl/50ngoM8LSDswZo7FQkj9r91Tkc+qG0TCBeVEL2lkDhR0OWDSjqL9wUdB/4VjUNuNGrkvxzVq1g2kO+hsvjIS7NA+LkcZPbYRaL+0mGti7m1qkTEtLRSZ9mmnPKlEAcZKBLWQOVFPgH8behhrltBRryxyH1jSZRuXltWtvLuJZzsEP39vGKKxWoFNaKls7nXy/wB7jug6n9oud/psW2f+1DdTyoI4LWc8DDr9TAnb1eR5NB2ZC1f5ua7HLJFWPse0VaRjZoH1c2/M7JKkvm6wTryAKw8yKePTYKtNhp4b+OgoZ2tWxtHSX2wGGiLOKlrT+2BAHNQCfy7Yv0V44Z91H4ktlMQTEFUY//K1NdlIoqOFsr8t79pdbBscwWs33WdzlCgHdSY9dh8tEfQqBUma4Io8HrzLP83gqMvbycS2PIciwIbRXBqfpnFwIBMx2MSN/tFr49cJv48ZLu6jE1nF9d2B+u9g/sFi8idkm87CWf7G8M9KS+NdZ6ONH1/h8gG9VRzsAQBxwyGSB379P1IAz3LggCK4LA775q6CFjQMxzjGw0FGM+pb63Qhm/Qb4XBKBO0aiG5fCePuuVln2TdN+vemqk38noS2FhdipDUPGWXTeSco7yoGkjQi3LeR2bN4PRwh48XURxnS5TzI67Te5SLD224M8/uJOxeQwCdz6WO8zsi7pgcy8WNBKD1NdRraV1esGJTilC7o2mTHAKF5rymyJEtKZq7NJs8k/bcg92JpL3AwTicT5Fajyo6oLUmfJ9g250LN68vbM983g7ce0U97NbJKIdbCVIpwJCtNO5YN0CTkA5aKUMm+uihOk+u7CZPUu6f6AOjdlYxD9/oqw0Zn/fn6i1otiEK4QoWEbo9Wy6mLivbPDNWjFgTjjVzrBPWuMSnTOQjhnVmHWoritwXwMOGVsr46LSIB7UY9xXlNUPyzU6Xz81MFJ3mUwUGp5ZGnIxpS852oqm3raeAiXRLvmcwmVnNVdWx0OsvWZWepy5kT5LnexKyqWZ4oYNZBbXcXaAiHnWgT3eBms+CgzXS/sZOMlGYRKDQ4V4lucZ3S3SipchTYdBm5hSfCKoNyJFlnCp6wZT3VBgoq8SctrERmJ3PR4SRR7U057BoQYsQu8zNMULkgsiXT7lwQ6NLaYkb9WgjQ+dDZZc2+6+1XakG4ClaKXPv2nKcQyWOinZx+3iQb9rJW/zbFfuVb6t6tzYiwRT9+cRy4AKN0GiVu/DKbP9/mkx6PdDrVm8Ff9Cg53MYZBNmNUWBDO4rCB4vi6/QfCLRFPTu2QyfXOofJD6qsIDMtVGBvWNHLZOnrQ5VZWco0oeFEHMpeCHXh84z+cQUPJD9TqCLSrae1+p/JxaQ3RcxagGdlewj/zxQ68WfLDjxPrVMwu3KvkwYc9vG7277BRqdwOiXX4IA+p+75j/TS+8yKVqOsHmdzVXpIpn3W/gprawI8YvOYTHa169HowrZFiWcKmKHnPG+JR0X5mPoZ8s0E3xApJbmS1ALkuMaq0e+mMr5qKzqyRaDqYBy2k4a5lMJbq2VmpRSXDwSrTW2k6pxYHTVDzFbTRxS3bh+UCJx1fDxahwsCgKPSXQAvRn2pe/z+Q7YdJdBWB3itYWdRa0hzK97w4wlPxD8OF2+A8IMr5eK0TkhH3/b9PgeSPIPvQtYuqH7jROsd1ORVUik4GDlQhtiCXZ2P/wy9JtJOIDc7XXnGuSDCZqP6ONUbIMrny2IOhMREUqZZXzmFt04w5HVcW6zTIib9Blol/8CYIK83MZ17im1VybKoQhmXnK9CuLI6g6YBg9Y/u2pkfwp2Jx2NVZusjWWvgFB3j6LZ5kuYw6nAtz65pCJA3myZPgldXaCWJJGXM/GEOG2S9YGMQbLZXW1/ZDHRQ4ahFQRukSGiIToInUBfuNmGlqn7ymwbxk8e2IMj0N6diWTKX+uBVlPAK+nX+GZJ1GhIO571TPz6rModvkCFBl8dLyw8SSUjcrgqp62CMqKG4+MrMDf9nquUtFgaUx2qh9XynHmsgVq4O/j6zz+XbowR3axAF4OCEWifLHCbarbn1nnyd7tDG2+4m3wJ+XXPexD3QxJmwODGqqIUROq0L4QzDdTUy/OQxVxTq/URuxJtJAb/i4k9c8zQOvLKCKQzDqEub6jsWD3Twq7aOacODDBHRTR/A+KzD9FXBK/G+Z4rdiBh62O54R2/DzPSc3rOLKTWQy+ZUPp8E7apybmGKXlWBQsJ+zxkB3QWVTfqkuFnlNVUUEV6T6rh80CqEfguGW588If+NAl25dk9UeoLbjfJZ/p58EwE/Hgq0ufrFVXDX4M72KNlSQFTOBCJqrvbGq2BFgJxwGKL9w9B640/8JBEapNiF1SMvzbe38xZnZV6J6UWiH40eNirIUCtAsMGYKXSxZtNloJtejXz5QBlEiFQVz+KfuUtCPM07CPwHIuUSXu5A2wv+H7myxhmwKnjvl1eSjkKHXO1sZzZ/Q/mSxdPE9E8CwcyaKf+4P82O+srxnuXEvh/W2vyO9e1xkqFSMx7CaxygMdk1puW75xdb4mrUsu2Kka9eCPA/1w+GwNFbq8SRP72HEq5PUO4aAVXFerDhH/o1bVoUbrYx3w24ps5mm/O/tGUUG4yYrwuabNCOHMLyw+l3pH7XQKui+9Mc5v1n6iWnfEqxqv2Q+QrV1XrLtcaBLTrtdAJTlga9u/XwalWNRmA3P5z8CC0VKm7vAjYVY1a3kEVqcN0F83C3s5UuddOfSKLjs6p+tFHBVJZISVbCfGZy5M3JUNMYzQ4gSTf9W51IDSl6Ve/V+1oQO4Y+xuyLEmhO1FOqdAxIkMsVKvlWB8O33jfx2VVXQJErrIv0HusqZjRVDPJDfZgEYsu+71fHv7P5N0tKbUB9nIWG91gkeNRJFNhmaRQhujYNZGzHlCuyfJ8iz9Kh5LgsxgFEks2qXEJtAtWVBXFI90dkxUf+I/lWgzN0xuK0diakYwsHfX2+GBgRF799ZNcMA74F+Ein6t8gYA2wiOqJABI7m63LZeDS2t9pPmQnHHOnqAbHnBnSuY67tjQUUz3RNb7nwTPUTXnXAhMHX5o3XpwwmrnJb9fn97rH6wYdF/JPRwQETVGj2Je9qJWHJ2ZocdfrWw0PjPr7JSWAgTxFAvNDQ0JKeBMTh8g0e1QKOjh7d0X0CXPf+u/kuefzizaRVp8Rl1U8POaPxMIuVvyIrPYGoSkAgjqF4sIU4emkh3pmLKenzNNsEYyLatAYy7OtmmcuQrqtXcFo60dyvTqWqSSW94g7lwyRNPfOpJF02ww86KFys/dD/zfb2JCC8HRgF4f8+7OJX7Q00X/fAp3vovfABBCXDxhiyQSYfK1fruOY2sGoBzPGW5JVcFvgmYdK8MPNxYDlQB0AWbqCrMGmy2cQac8BNcAjXOV/XPekn1TfnmLJwoeOdEsy6dfSL7hOE+JDFQlgZ/Orhhws3xEaXgo5+SmjWP0p+LUjnO+9ENnEGvS6w+VGKGTqiUWfiEXJmuCdxVH943ir0HA0uq8fdaLsXnmV38IzJ9LLW7rxY7naLuo2Kl9Ko7BfhOWMOCLdPqZe4aCmnF+WFLHb5mzQAuIEla/E6JSYXcfHvuDz6+IQX7NOHmJ3BwfTKU6N+Kz0BizDwi/nXeTnTdZrsMlcSF2yAKfE8gx5tBrUtCGWkL/0+83yFNU0juzTqins8qW9VEQW1pv2rXdwGAfyhN/kdT3dTyqsZL8xKLnnb0ta7PF6wfqOki2SqVDd+0acjJnTE7yMEnYwwuJhZEnW5iLV8FOO2+9KGcfMh8on7vEhdNF/XQEJ/6ibAnHhnSzcQ7CDxObsSm1hlixVnXnjrR9uBXJVrFAUWma4dfqtWqAVOPepZJx3EC9aMF0UIlsHnqFGJ0uHPcymIyHdZyldkL0zLoY9nOBgWy5rQk3g4uLkHNNjbKYs3vhbxmsAq4qXNtJ1TjuQ+Q3E4FFtY0gM/WLWD4mGbwBiHuUHQSz0wBdnXl1u33DJ316Oru2QRHRxLpDmUfircz91kLQk1Pu82mRi4+JLHYMi66J/rT/bcTRz3iQDKP7scldbTz9SGGgyjeNaRgOEnHfbTIdTmNiMEUipjO6+ZmUDa/L/EZEBF9vZHQ0F+Xyz35I+AQBHVZZBrb1l8q174U1tRRedcowGzJ76PteOqZKMRrgGnOmCZ/NtyEMC/L2PQPc08aDM4o+lPMaS7/OykOOxiq4/YiWBUefuCPe7fk0EN2x9MHf/v/7c45olkytFXGJHKf+CMaUCweWGwfuPzvGRDGJtb3Rta+sI5dlZRbGhI4hEpsALpSVjzuX89Db3DWSG41pIyFvoAUa7qI7CyOM0bmrEDOANWJRz5cDppeEh6az10+GZ/fOdAAxM3uu0jDg+sNnr39s3383BAhIouIofhTVcCyRes0msvK2dC6WRFiIATu+QV6/IVcW7e0O39WO8c43l4CaX3Jv0eQkesfzZ9dQDVhyKy/7i8ycJVmnR4cafTtPWdxg4yIAE7HM+G7a7gS6VrUM9MkSCUJgQDtm5nPHb3HF8cBl742Pex2uprkTDxySn7r/9Huly5bD7uH/9UpQ41xNyrJrTWR6Oow/rVG9GdDoeUfeNjQQYDUAsqkrMOnLMzhpE/qw8XhZkWNUOmHBDt4ZtcFHhmcgu6s6yuKCa+TirfMZCyFnZ4uQLALZDiKhZy5TBWgJAFSZDo2cKKrcyqVarPY/GWj73EYzntpKsmOeFtCFkP/McCOYVNaPQ5bMEvxb5CWzZAycCPhUwMBOIVUyN7nny0DMbImtu5+20EmaWLI8Ww+2d3YWlBl8XDu67Ux5GsGz5lidTrDALOZ5KWflGp8CCBq3luyZxcbXcW2rX8y9Jz/T98W88TUV4tPWoEJXOVVEUvgi40i1x9wCCJYuMYGtwf18QH5z1ndWOJE2Oju9ha8K+PbhWFwuI05gy+QH10HaVCM2D+TnSPxAWlCZt2A7M9R7esnuFENJdcWuKD4852oa7q7T5G79IS74JX072uPlpy7Qh74nSxnfyfb47oYzT1B7LNn8rohCKYjdb5s3JiyIOekyVoAS9ZZ//HHToa+OOBDs4T+t/I53HTFrqxM/K0Qp/JIN86i0KX/c2F/oGbP6zlmRZqcxs3VzTg7r/JYbcVvSVeTrm9KinsM2s8wImWbnILeraCbVOABlri1XqB5AssxgZaNYX5WSeI8k1xAFVvmAhOpV+FiYWCYSVl6sYFk+dxCoxetZDMQjgC6Tm7zBasA8ztYbbt/s8z+OY9fHGae/Ed1edTcYaIEkysF6ju6GfGX33Lwy9O8iFjNjajWhPAKjCLAAqn3PDtMWJXcG29LlUsewivn8OQ7XqeR1huIt2iTKIMCLAX4iZ/CAFjS4rut9kUn4iIHgUWjBTKCP7J18w9NF5MpTKnOQqT1Vamp+WaapRWXewi/P0lhmJ9KeUAkS3qa6awf64FzgRVri60sRXL0Ty/OJsqkjhHGNiUvSrzPPFVa7oiFrFQuwxi/YWc9wCP48dLJz22Z+xz9D7Nl+h+4Fa85jnk0FjqPFxNkpHPXhK1Pcn33jYSfwQWpIrMfXXKRg/LcQ2kGoNZS5NsDXi2ektGXCbAJn84ULv587bW8KRNJvg4WddvzEv0p9vjHQlb991Gdy3ch/7ExVo+G3v6uhcBg1BD7EVegQ0aC7xRI59BUwQKMhaHK63s1unycSEuWCCQuLAH4A2+qp12xW4W64/vkIrQYr/EWmNdJi1LmgZsIXsprPYBpWSuyX/2UhEcF0ka0GF1z0vsGn52jl+RGq161HmRkx7jCPeMyUfLNhJ2Zf5zqco8ZjfdTLqOMtazLOyw6EYT07ZLe+hrvlfQBCaSD+FYYW8X/qPedhbdx1gWrRUojcQwFPVAkx/JfcM/E/dh56f9DyFm8EEj3xEkzNpmfGvUKwZySA4wrh27f7p6qTgk/ySqQkG7sGMW1g3rMfwIE9b/pAiAqtnYXYVgnx4ZjyNFKqJHOaN1aAgbzy4QFcLOxU6e9Nav26I9zUweewzPYtRyF6IBahKlru0bUG5McY9UVdxI70OCtl+AggXmyag3ZMA3RUSRV4prM3PGhoxBFg5utIWSJIhi+XpLMlFAQcbvzxz6JKsdBeuWH89vvDCS0zNwN6PWCrmQRU4+UIZeAWfw8NKc1tQgARG+08ZkSd0lS9kn9l4oV+YlzRYplaURn7WmrOOvPlulZfCVOsp9oUxhI2Pcp6BGorDJpNqJq7mJQp/67I1CLKohTsVVvyrBo1qaATF/hB1Gu44sPGW4K05mV8NaqSky8vpObic7OvrgJfkXQk5/qHZoeuggRHochRj7C7PxvVfh+4u9xK/yQTJ8tqAR6Cbda70J3qkA16ge5OKXu2evUeKTGdXB7sbLJQx5cFXaPfZJpgl84KTHnO0vyRyj6ZBr0KoYKy5nmNXo3dTXFnkhvd1A9KMz9Skhj/kyeEqMiJ5wFmLUAZcRcWCW1R9MdUD6VnMYjeFxUGrHgSf00CfgbYMyviDvVzo1Sf8xeLILjboy9PpUxL7ieFGj50/no7Qwqzv4WZTnaW7vXmnxI/FbYJVDuVuhUuAxCM2G9VDDZ2RwcvMPOLUFBqWKkA5P76X5JzX11w/5PkMZOZbT0KOKsvJBoSMqxYQiVXurxzsZfT9UVCo/xFVH+07wcaS5OSquxuyz/Q2tSBTqE5HN4wlqD3UAF+1Fec917n/j1X+ywYfpPkEJx7371cwQy3xeuFTvNWoiDzVktNbme9/67ysoGfkSryPibZ7Q5raUL6ByLe+m8gcdCmqcpdTUssz6WQYfMY8TvDFoCANjQ0i475UnR1kWAEQs+n7fuyFdacbAihy/olXTymURFFhZBs/oQujPcJx6n29QyQlNp/resE8tduj3HFgD3ZxzwHdOmBV1kcG5eB0kmSPOTLTD5kI/5JTDolPe7gkP7A8zTZkGn8A0kSqi3bHm8YVpagKKzYoHWE9J7uvu9NE1fxZN8fxJwfkIjRs5tAQh2Aoo7aEvNprcxwdDJYR1CETU+gKBZ+q6KgrCsvH9zfTDkpFxoxrKOFhgzOMQxf7ZqW0e/q9EtfRietBj3ruCYKaeS+CMD8TDcpJ5HsVhkgCVxEAmyEf43KccEP98ecQTSQ+zEMpcehWD77jAuBfMS1tY1l5S66lQAJT0leIOpJuLiQ9zO8+V3b280hIkta7mln+1sKbn0n9bJPD8Lcz09mCQLAaoD/VkT9SMOAX6akBe/qIOP64GzqWYGnWLCATjgF10JSkVVksUnKyj1jErtLuzkqlhxgDH19bPvFYXtVIsnzYMTxxPbNY2moGNMyXjeluoku0EW1ETXeWmVsf/8TNaPRRBmoYfUxih/77kXQ4nC7mduxcqL/7a9fItvxISvyvHu3vEm86tQSq9GRrZMuBXqqad0Mavk3h5TsUe/E5BjxmehkWmMLk40j+St9vlN8NzpwiDXgOFF5Gx0i7ACtO1cha4gB11VquPZ2kwd8x1QgCMpbIyx4s0UdmU8FVjluhk367mlZk/s/xnaRWP1HFI73+qeedx8zEEecKHo4PZL76vtDZBJFiezPHfE5LUCVtKFp8lGu4HcoRjzZqwoV1F2HfOXTCQf9NXT1wPJfq5NBYa7IbmjO5qaOQXZAwX3nJW/+h16Krt+m0sXV4ABaJLZXpVVfnhhImsw+rmy2zdsloDsReuK0dHOip4C7fIsPen/+Os4rPhS4LmXbp92ObxKYaRfpAlCTm21G3v7TqIBWpd7V7ZdCvy1rwVrOtT/Fx2Iskp/TJUb7NOrBnE716ZdRU+QgpKGEaG7F5GIgOiWHrOAq473zjc+d72xPkdXgO0lemqPaVqDZpR3spJPu7t5al61ZoPROmfX8XhVIbVZEgxfvhhde5sxKRPoDeJgZ5ArxUnLhR2tqq/j9rfjSwG5L0LZUpNx3v07QuQrfGVxjOm/4Z7sPPpIFxdzID4YP/a0R3wor8PTxoIwTx2NNB8xUuyowkCq4/DG5c5arj3H6/X/z9HufzwoaGiT2551taZv3D4A3FvtlQwNbYaOjOKdBEQFzRdHQYymXemNEsP3vRWqPTDoQV83Q2w/hM4vm1IFi/8Bje8sSvR9OI6r8ZksdkfX/IR8q+cVb19WGMMZHDvfdeYtCIZuTIKodsd9pZArvNRDD37EOiiIkJrSbyG9uXklAP+olsUftJMj2xuD2rqWoVGS2QCxwotGls0SkWJcLMZNTAJ9vs5W6St5TzIQnwZhzKawVkqnINPNRn/dSHyRs5N/a1q5FH4nVvPHdh+VgifkQ1MHw1Z20QRGJ9z2T0dPdgzNkFmsZhZm74DVZIkiQO7H9wllALQp1rzPO4d2Ypn9TuG5sH6qYQAaSuoRRq+nU7D5ZcIr5bc16+quantV5wgQ9zq5Q1WjCgKJjoyLVs1PE9fEC0UBAk/4RbG2t52GN8dmoPziDeK/HjzHMAbTHUtfs1zT5FFiPaqVO3cGGMZZYxDSDKJtJb1sRzv4GEWpxkRwPZu/E7+NYdLpLmfhThGNwwqcLZnJJxACreFRC/1YjBxJHNT1lfRoTHKXz0ss/Jr8q5DlH331tX0FiVrbeuc2wVsoA2X0Jzje2Z9pes335nTCC6aqriph0h5wL/bcgvUxdon/bOhuv2ALPHQg2yqQfqRbas0vHMRmYbDT9KWFj3eyz+eMQIC+3vaZ0TfrBCTz/xvweBsusDylOHNXmf820zyLx0A8AAxOiY9kkzRyzLyPKryqmDR+GqOTpf2c6IUhw2XZuiNpDHFc1aWzV52QngaIFMUVsGSWQaMTW5BBBINY7628Uc2SrlAVkxJnYmD0av6/3Cxr1xIgbIMKaoOxqJx0+vD0V7jx+PGl90hEx0YDypQZlzJATUkbxoGJC/HoIM8DMzA7cf/6otLCx4QqQPa4e8T9yXKS1w5POMPZIpAywi4wqc9WfVLCu9aS04BzpMZ4nj0DjrIHrvJ9JQAHvFwa5um2U7PpyUSW2XjeBPOC6R/xWNBmN7wagcqdMCly0W+LZXz+qJ2cuhG48qXmwxYGXe3T/pKRPvx6uIriviwi+CwMpTFJVKMSGVrOYcpql8q2LRaUsfeqw7aA5AxGAW7QlN9xAHmV/jlyL3vNZTq8J7Fmf9lqixQdksLN4dJPxDeIojbrQekEy814+M3+ee3Cu53JPiBUZmfqggWBGY6iqEy8A3m8ezyCBxZN/vNa4vC/2m3zFoDPVtbH8an+/mLRrADEpijVzcOWSJy1rcWq5IAvOkucQuGj+Y0TtU1/k5ZI9N8o5eWCXjEW1cdzSJjJzhwSq4W6O2fttTe3y986N0K27Ptj61Tss0BmyVEH5jAG6vb0duuDncs+8QtdnwAcvcM+/2gcJhh2mqUgPrPXuE5ed5ATWf889DI9ke6ATQ00ac9drD98Vb3+RqiE4wVuNUXwWSLUx0dyAa/xSkLOpWmDsFSvFRhpeTLFPWltf2rYlEMxzNUIF02S11WDYx6sLqgrszUOSpbNgU8fChCSHoOVIBpucsSCUiini9BKdIIJd2gtKGH5DZ+tcsyx57UXyZcO6UfkFQF13Q3CB8NXsNXDktNynirHzlmbwlFa9ffEmwrqZ7Fyzfhx+rLdeXZhXax7Y2X+RNzaTRU/UDwbgiElzVqTyvBUw+NNma5v/QCj2AXYVJSsFRdHaVioGfvBrnIgJus9IXZwFvq+mfQAMtoEJzsMa6YJbpYrsmK9QkjEkZYGtzjrxL8DgQ4XgscLhHVAagaC8jbypFPmdCdlSPdNTcEezF4QvVRB42PDaJGAE24O2diD4CewGiHdsLITYXkgyRS0zaOtF/p6Izxfbkcb8wBUHeBsvMCciZH9oZQXAVDM/wIZwyGVAXOkles2r/g19moBk/9v6lHOxqYV1tahKB06w04hg4C+pBlVfbAprVYQ2t18EY47he9pOFtzhiOjyNYDzW8lKHchCOOKDBHZM0sL77GchN9QRNSc+Za7e59XFqOHAdMQcmVELfCJCImobf+rq9k+lEQ/CFx4FZm1qbavthCFr4DRE4b77MbTgOmJMKsTWp6YNG3TUG5dte+1PIAO1Mg0ZPk/T6D+P7qEQ1d63sUCdVIi142RhhZTTfDUL/83QMN2sK2XpKbkWva9mWIwjlTPGWYm34mtXbXE43yjrmTC016k9hHUl+EJ5DDjKc00C20l8BbT8Jq/49KAQAAAA==" alt="REVERSA" class="login-logo">
         </div>
-        <h3 class="gate-titulo">Acceso operativo</h3>
-        <p class="gate-sub">Ingresa con tu usuario y tu DNI</p>
-        <div class="gate-form" id="gateForm">
-            <div>
-                <label class="gate-lbl" for="gateUsername">Usuario o ID de operario</label>
-                <div class="gate-field" id="gateFieldUser">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
-                    <input type="text" id="gateUsername" autofocus placeholder="Ej. jperez" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('gatePassword').focus();}" oninput="limpiarErrorGate()">
-                </div>
-            </div>
-            <div>
-                <label class="gate-lbl" for="gatePassword">Contraseña (DNI)</label>
-                <div class="gate-field" id="gateFieldPass">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-                    <input type="password" id="gatePassword" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter'){event.preventDefault();intentarIngresarSistema();}" oninput="limpiarErrorGate()">
-                    <button type="button" class="gate-eye" id="gateEye" onclick="alternarVerClaveGate()" aria-label="Mostrar u ocultar contraseña">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                    </button>
-                </div>
-            </div>
-            <div class="gate-error" id="gateError" role="alert" aria-live="polite"></div>
-            <button type="button" class="gate-btn" id="btnGateIngresar" onclick="intentarIngresarSistema()">Ingresar</button>
+        <h3 style="font-weight: 900; color: var(--primary); margin-bottom: 12px;">ACCESO OPERATIVO</h3>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
+            <input type="text" id="gateUsername" placeholder="Usuario o ID Operario" style="width:100%; padding:12px; font-size:14px; text-align:center; font-weight:700; border:2px solid var(--border); border-radius:var(--radius-md); outline:none;">
+            <input type="password" id="gatePassword" placeholder="Contraseña (DNI)" style="width:100%; padding:12px; font-size:14px; text-align:center; font-weight:700; border:2px solid var(--border); border-radius:var(--radius-md); outline:none;">
         </div>
-        <div class="gate-pie">REVERSA · Logística &amp; Devoluciones</div>
+        <button onclick="intentarIngresarSistema()" style="width:100%; background:var(--primary); color:white; border:none; padding:12px; border-radius:var(--radius-md); font-weight:800; cursor:pointer;">INGRESAR</button>
     </div>
 </div>
 
@@ -1411,7 +1316,7 @@
         <div class="stat-card-mini mod-cdves-item" id="bloqueRollCDVES" style="display:none; grid-column: span 2; background:rgba(139,92,246,0.07); border:1px solid #8b5cf6;"><div class="stat-label-mini" style="color:#8b5cf6;">📍 ZONA DE ENCAJE DEL ROLL</div><div id="dispRollCDVES" class="stat-value-mini" style="color:#8b5cf6;">-</div></div>
 
         <div class="stat-card-mini route-accent mod-ruta-item" style="display: none;"><div class="stat-label-mini">En Ruta (Base)</div><div id="cantSubida" class="stat-value-mini">0</div></div>
-        <div class="stat-card-mini route-accent mod-ruta-item" style="display: none; cursor:pointer;" onclick="verFaltantesRutaRS()" title="Ver faltantes de la ruta"><div class="stat-label-mini">Faltantes</div><div id="cantFaltante" class="stat-value-mini" style="color:var(--danger)">0</div></div>
+        <div class="stat-card-mini route-accent mod-ruta-item" style="display: none;"><div class="stat-label-mini">Faltantes</div><div id="cantFaltante" class="stat-value-mini" style="color:var(--danger)">0</div></div>
         
         <div class="stat-card-mini print-accent mod-print-item" style="display: none; grid-column: span 2;"><div class="stat-label-mini">✨ ETIQUETAS EMITIDAS (SESIÓN)</div><div id="cantEtiquetasOperario" class="stat-value-mini" style="color:var(--print-color)">0</div></div>
 
@@ -1916,7 +1821,7 @@
         </div>
         <div class="fila-modal-preview" id="movPLPreview">Fila destino: <b>ZPIL-</b></div>
         <div class="fila-modal-acciones">
-            <button type="button" class="fila-btn fila-btn-sec" onclick="cerrarModalMoverPL()">Cerrar</button>
+            <button type="button" class="fila-btn fila-btn-sec" onclick="cerrarModalMoverPL()">Cancelar</button>
             <button type="button" class="fila-btn fila-btn-pri" id="btnConfirmarMoverPL" onclick="confirmarMoverPL()">Mover</button>
         </div>
     </div>
@@ -2347,52 +2252,23 @@
     function intentarIngresarSistema() {
         let userVal = document.getElementById('gateUsername').value.trim();
         let passVal = document.getElementById('gatePassword').value.trim();
-        if (!userVal) return errorGate("Ingresa tu usuario.", 'user');
-        if (!passVal) return errorGate("Ingresa tu contraseña.", 'pass');
+        if (!userVal) return alert("Ingresa un usuario.");
+        if (!passVal) return alert("Ingresa la contraseña.");
 
         let nombreValidado = null;
 
         if (userVal.toLowerCase() === "ahuingor") {
-            if (passVal !== "@lepus2211") return errorGate("Contraseña incorrecta.", 'pass');
+            if (passVal !== "@lepus2211") return alert("Contraseña incorrecta.");
             nombreValidado = "ahuingor";
         } else {
             let userValNormalizado = userVal.replace(/^@/, '').toLowerCase();
             const datosUsuario = Object.values(usuariosPermitidos).find(u => u.nombre.toLowerCase().replace(/^@/, '') === userValNormalizado);
-            if (!datosUsuario) return errorGate("Operario no autorizado.", 'user');
-            if (String(datosUsuario.dni || "") !== passVal) return errorGate("Contraseña incorrecta.", 'pass');
+            if (!datosUsuario) return alert("Operario no autorizado.");
+            if (String(datosUsuario.dni || "") !== passVal) return alert("Contraseña incorrecta.");
             nombreValidado = datosUsuario.nombre;
         }
 
-        const btnG = document.getElementById('btnGateIngresar');
-        if (btnG) { btnG.disabled = true; btnG.textContent = 'Ingresando...'; }
         verificarSesionActivaEnOtroLugar(nombreValidado);
-    }
-
-    // --- Ayudas del formulario de acceso ---
-    function errorGate(msg, campo) {
-        document.getElementById('gateError').textContent = msg;
-        const f = document.getElementById(campo === 'user' ? 'gateFieldUser' : 'gateFieldPass');
-        const form = document.getElementById('gateForm');
-        document.getElementById('gateFieldUser').classList.remove('error');
-        document.getElementById('gateFieldPass').classList.remove('error');
-        f.classList.add('error');
-        form.classList.remove('gate-shake'); void form.offsetWidth; form.classList.add('gate-shake');
-        if (typeof playBeep === 'function') { try { playBeep(200); } catch (e) {} }
-        document.getElementById(campo === 'user' ? 'gateUsername' : 'gatePassword').focus();
-    }
-    function limpiarErrorGate() {
-        document.getElementById('gateError').textContent = '';
-        document.getElementById('gateFieldUser').classList.remove('error');
-        document.getElementById('gateFieldPass').classList.remove('error');
-    }
-    function alternarVerClaveGate() {
-        const i = document.getElementById('gatePassword');
-        i.type = i.type === 'password' ? 'text' : 'password';
-        i.focus();
-    }
-    function restaurarBotonGate() {
-        const btnG = document.getElementById('btnGateIngresar');
-        if (btnG) { btnG.disabled = false; btnG.textContent = 'Ingresar'; }
     }
 
     // Antes de completar el ingreso, revisa si este mismo usuario ya figura
@@ -2402,7 +2278,6 @@
     function verificarSesionActivaEnOtroLugar(nombre) {
         const clave = claveUsuarioPresencia(nombre);
         rtdb.ref("presencia/" + clave).once("value").then(snap => {
-            restaurarBotonGate();
             const val = snap.val();
             if (val && val.online === true) {
                 loginPendienteNombre = nombre;
@@ -2412,7 +2287,6 @@
             }
         }).catch(() => {
             // Si falla la consulta de presencia (sin conexión, etc.), no bloqueamos el ingreso.
-            restaurarBotonGate();
             finalizarLogin(nombre);
         });
     }
@@ -2744,10 +2618,7 @@
         rtdb.ref('escaneos_compartidos').update(cambios).then(() => {
             btn.disabled = false;
             playBeep(800);
-            // El modal queda abierto para seguir moviendo más PL: se limpia el PL y se conserva la fila destino.
-            inpPL.value = '';
-            actualizarResumenMoverPL();
-            inpPL.focus();
+            cerrarModalMoverPL();
             mostrarToastEscaneoAgil('✅ ' + pl + ' → ' + nueva + ' · ' + aMover.length + ' escaneo(s)');
         }).catch(err => {
             btn.disabled = false;
@@ -2819,7 +2690,6 @@
             localStorage.setItem('rackFijoAuto', valor); 
             if (modoValidarRutaActivo) {
                 document.getElementById('dispRuta').textContent = valor.toUpperCase().trim() || "-";
-                programarVerificacionRutaRS();
             }
             // El resumen por ubicación (PL/Folios/Bultos) es independiente
             // del modo: se recalcula siempre que cambia la Ubicación.
@@ -2918,7 +2788,6 @@
         inp.focus();
         sincronizarOpcionesCatSegunModo();
         actualizarVisibilidadZonaChips();
-        if (modoValidarRutaActivo) programarVerificacionRutaRS();
     }
 
     // ======================================
@@ -4414,11 +4283,14 @@
         if (localStorage.getItem('labelHeightMM')) {
             document.getElementById('inpLabelHeightMM').value = localStorage.getItem('labelHeightMM');
         }
-        // Ubicación y Zona siempre inician vacías al entrar a la app (no se restauran de la sesión anterior).
-        localStorage.removeItem('rackFijoAuto');
-        localStorage.removeItem('zonaFijaAuto');
-        inpUbic.value = '';
-        inpZona.value = '';
+        if (localStorage.getItem('rackFijoAuto')) {
+            const v = localStorage.getItem('rackFijoAuto');
+            inpUbic.value = v;
+        }
+        if (localStorage.getItem('zonaFijaAuto')) {
+            const v = localStorage.getItem('zonaFijaAuto');
+            inpZona.value = v;
+        }
         if (localStorage.getItem('catFijaAuto')) {
             const catGuardada = localStorage.getItem('catFijaAuto');
             if (!opcionesEstandar.includes(catGuardada)) {
@@ -4436,17 +4308,7 @@
 
         inpUbic.addEventListener('input', function() { sincronizarControlesEspejo('ubic', this.value); if(modoControlSeguridadActivo) actualizarPanelControlSeguridad(); });
         inpZona.addEventListener('input', function() { sincronizarControlesEspejo('zona', this.value); if(modoControlSeguridadActivo) actualizarPanelControlSeguridad(); });
-        inpUbic.addEventListener('change', function() { if (modoValidarRutaActivo) programarVerificacionRutaRS(true); });   // al salir del campo
-        inpCat.addEventListener('change', function() { sincronizarControlesEspejo('cat', this.value); document.getElementById('inpScan').focus(); });   // al elegir una opción, el cursor pasa directo al escaneo
-        // Al escanear una Ubicación o Zona (el lector envía Enter), el cursor pasa directo al campo de escaneo.
-        [inpUbic, inpZona].forEach(campo => campo.addEventListener('keydown', function(ev) {
-            if (ev.key === 'Enter') {
-                ev.preventDefault();
-                sincronizarControlesEspejo(this === inpUbic ? 'ubic' : 'zona', this.value);
-                if (this === inpUbic && modoValidarRutaActivo) programarVerificacionRutaRS(true);   // ruta confirmada: revisar ya
-                document.getElementById('inpScan').focus();
-            }
-        }));
+        inpCat.addEventListener('change', function() { sincronizarControlesEspejo('cat', this.value); });
         sincronizarOpcionesCatSegunModo();
 
         rtdb.ref("inventario_base").on("value", (snapshot) => {
@@ -4529,21 +4391,6 @@
         rtdb.ref("zonasCerradasIL").on("value", (snapshot) => {
             zonasCerradasILCache = snapshot.val() || {};
             if (modoControlSeguridadActivo) actualizarPanelControlSeguridad();
-        });
-
-        // Decisiones de re-escaneo por ruta/turno (compartidas con REVERSA y demás dispositivos)
-        rtdb.ref("rutas_turno_decision").on("value", (snapshot) => {
-            rutasTurnoDecisionCache = snapshot.val() || {};
-            actualizarUIRutaLocal();
-            // Otra persona ya decidió esta ruta en este turno: cerrar mi modal y seguir escaneando.
-            if (reescaneoPendiente) {
-                const d = decisionRutaVigenteRF(reescaneoPendiente.ruta, reescaneoPendiente.jornada);
-                if (d && d.usuario !== usuarioActivo) {
-                    cerrarModalesReescaneoRS();
-                    mostrarToastEscaneoAgil((d.accion === 'REESCANEAR' ? '🔄 ' : '➕ ') + (d.usuario || 'Otro usuario') + ' ya ' + (d.accion === 'REESCANEAR' ? 'reinició' : 'agregó faltantes en') + ' la ruta ' + d.ruta, '#3b82f6', 5000);
-                    reanudarEscaneoPendienteRS();
-                }
-            }
         });
 
         rtdb.ref("usuarios_sistema").on("value", (snapshot) => {
@@ -4639,12 +4486,11 @@
         const enRuta = new Set();
         if (rutaActiva) baseVigenteRF().forEach((b, g) => { if (normRutaRF(b.ruta) === rutaActiva) enRuta.add(g); });
         const hoy = obtenerJornadaLogica(new Date()).split('_')[0];
-        const rutaEnAgregar = !!rutaActiva && rutaEnModoAgregarRF(rutaActiva);
         const escan = new Set();
         scans.forEach(e => {
-            if (e.modo !== 'VALIDAR_RUTA' || (e.cat && String(e.cat).startsWith('IMPRESO')) || (normRutaRF(e.ubic) !== rutaActiva && normRutaRF(e.ruta) !== rutaActiva)) return;
+            if (e.modo !== 'VALIDAR_RUTA' || normRutaRF(e.ubic) !== rutaActiva || !e.hora) return;
             const g = e.guiaOriginal || e.guia;
-            if (enRuta.has(g)) escan.add(g);   // cualquier turno/día cuenta como ya escaneado (igual que REVERSA)
+            if (enRuta.has(g) && obtenerJornadaLogica(parsearHoraAObj(e.hora)).split('_')[0] === hoy) escan.add(g);
         });
         const totalEnBaseRuta = enRuta.size;
         const totalEscaneadosUnicos = escan.size;
@@ -4965,237 +4811,6 @@
     // ======================================
     let _pendingSeleccionRuta = null;
 
-
-    // ======================================================================
-    // RE-ESCANEO DE RUTA EN OTRO TURNO (Modo Ruta)
-    // Si la ruta ya tenía escaneos de un turno anterior y en el turno actual
-    // aún no se escanea nada, se pregunta: VOLVER A ESCANEAR (borra lo
-    // anterior, con respaldo y confirmación) o AGREGAR FALTANTES (conserva
-    // lo escaneado y solo se siguen sumando los que faltan).
-    // La decisión se guarda en "rutas_turno_decision" para que REVERSA (y
-    // los demás dispositivos) la lean en tiempo real.
-    // ======================================================================
-    let rutasTurnoDecisionCache = {};
-    let reescaneoPendiente = null;
-
-    function claveRutaTurnoRF(r) { return normRutaRF(r).replace(/[.#$\/\[\]]/g, '_'); }
-    function escHtmlRS(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-    function esScanRutaValidoRS(e) {
-        return !!e && e.modo === 'VALIDAR_RUTA' && !!e.hora && !(e.cat && String(e.cat).startsWith('IMPRESO'));
-    }
-    function jornadaDeScanRS(e) { return obtenerJornadaLogica(parsearHoraAObj(e.hora)); }
-    function scanPerteneceARutaRS(e, ruta) { return normRutaRF(e.ubic) === ruta || normRutaRF(e.ruta) === ruta; }
-    function decisionRutaVigenteRF(ruta, jornada) {
-        const d = rutasTurnoDecisionCache[claveRutaTurnoRF(ruta)];
-        return (d && d.jornada === jornada) ? d : null;
-    }
-    function rutaEnModoAgregarRF(ruta) {
-        const d = decisionRutaVigenteRF(ruta, obtenerJornadaLogica(new Date()));
-        return !!(d && d.accion === 'AGREGAR');
-    }
-    function escaneosPreviosRutaRS(ruta, jornadaActual) {
-        return scans.filter(e => esScanRutaValidoRS(e) && scanPerteneceARutaRS(e, ruta) && jornadaDeScanRS(e) !== jornadaActual);
-    }
-
-    // Devuelve true si mostró el modal (el escaneo queda en espera).
-    function verificarReescaneoRuta(valOriginal, ruta, jornadaActual) {
-        if (modoCDVESActivo) return false;
-        const decVigente = decisionRutaVigenteRF(ruta, jornadaActual);
-        if (decVigente) {
-            // Al elegir la ruta, avisar por qué no se pregunta de nuevo.
-            if (valOriginal == null) mostrarToastEscaneoAgil('Ruta ' + ruta + ': ya se eligió "' + (decVigente.accion === 'REESCANEAR' ? 'volver a escanear' : 'agregar faltantes') + '" en este turno (' + (decVigente.usuario || '-') + ' · ' + (decVigente.hora || '-') + ')', '#3b82f6', 6000);
-            return false;
-        }
-        const mAbierto = document.getElementById('modalReescaneoRuta');
-        if (mAbierto && mAbierto.style.display === 'flex') return true;   // ya está pidiendo decisión: no escanear
-        const previos = escaneosPreviosRutaRS(ruta, jornadaActual);
-        if (!previos.length) {
-            if (valOriginal == null && scans.some(e => esScanRutaValidoRS(e) && scanPerteneceARutaRS(e, ruta))) {
-                mostrarToastEscaneoAgil('Ruta ' + ruta + ': solo tiene escaneos de este turno, no hay turnos anteriores', '#3b82f6', 6000);
-            }
-            return false;
-        }
-
-        let ultimo = previos[0];
-        previos.forEach(e => { if (parsearHoraAObj(e.hora) > parsearHoraAObj(ultimo.hora)) ultimo = e; });
-        reescaneoPendiente = { val: valOriginal, ruta, jornada: jornadaActual, previos, jornadaOrigen: jornadaDeScanRS(ultimo) };
-
-        document.getElementById('rsRuta').textContent = ruta;
-        document.getElementById('rsCant').textContent = previos.length;
-        document.getElementById('rsOrigen').textContent = reescaneoPendiente.jornadaOrigen.replace('_', ' · ');
-        document.getElementById('rsActual').textContent = jornadaActual.replace('_', ' · ');
-        document.getElementById('modalReescaneoRuta').style.display = 'flex';
-        playBeep(300);
-        return true;
-    }
-
-    function cerrarModalesReescaneoRS() {
-        ['modalReescaneoRuta', 'modalReescaneoConfirm', 'modalAgregarFaltantesRuta'].forEach(id => {
-            const el = document.getElementById(id); if (el) el.style.display = 'none';
-        });
-    }
-    function reanudarEscaneoPendienteRS() {
-        const p = reescaneoPendiente; reescaneoPendiente = null;
-        const inp = document.getElementById('inpScan');
-        if (p && p.val) { inp.value = p.val; procesarEscaneo(); } else { inp.focus(); }
-    }
-
-    // Al escribir/elegir la Ubicación (ruta) en Modo Ruta se revisa de inmediato
-    // (sin esperar al primer escaneo) si hay que preguntar re-escanear / agregar.
-    let _timerVerifRutaRS = null;
-    // Rutas que existen en la base o que ya tienen escaneos (para no preguntar por una ruta a medio escribir).
-    function rutasConocidasRS() {
-        const set = new Set();
-        baseVigenteRF().forEach(b => { const r = normRutaRF(b.ruta); if (r) set.add(r); });
-        scans.forEach(e => { if (e.modo === 'VALIDAR_RUTA') { const r = normRutaRF(e.ubic); if (r) set.add(r); } });
-        return set;
-    }
-    // inmediato = true cuando la ruta ya está confirmada (Enter / salir del campo).
-    function programarVerificacionRutaRS(inmediato) {
-        clearTimeout(_timerVerifRutaRS);
-        const ejecutar = () => {
-            if (!modoValidarRutaActivo || modoCDVESActivo) return;
-            const abierto = ['modalReescaneoRuta', 'modalReescaneoConfirm', 'modalAgregarFaltantesRuta']
-                .some(id => { const el = document.getElementById(id); return el && el.style.display === 'flex'; });
-            if (abierto) return;
-            const ruta = normRutaRF(document.getElementById('inpUbic').value);
-            if (!ruta) return;
-            verificarReescaneoRuta(null, ruta, obtenerJornadaLogica(new Date()));
-        };
-        if (inmediato) { ejecutar(); return; }
-        _timerVerifRutaRS = setTimeout(() => {
-            // Si lo escrito es solo el comienzo de otra ruta más larga (ej. "21" de "218"), se espera a que termine de escribir.
-            const t = normRutaRF(document.getElementById('inpUbic').value);
-            if (!t) return;
-            if (document.activeElement === document.getElementById('inpUbic')) {
-                const conocidas = rutasConocidasRS();
-                for (const r of conocidas) { if (r !== t && r.startsWith(t)) return; }
-            }
-            ejecutar();
-        }, 700);
-    }
-
-    // Guías de la ruta que aún faltan (misma regla que el contador "Faltantes").
-    function faltantesRutaRS(ruta) {
-        const prog = new Set();
-        baseVigenteRF().forEach((b, g) => { if (normRutaRF(b.ruta) === ruta) prog.add(g); });
-        const esc = new Set();
-        scans.forEach(e => {
-            if (e.modo !== 'VALIDAR_RUTA' || (e.cat && String(e.cat).startsWith('IMPRESO'))) return;
-            if (normRutaRF(e.ubic) !== ruta && normRutaRF(e.ruta) !== ruta) return;
-            const g = e.guiaOriginal || e.guia;
-            if (prog.has(g)) esc.add(g);
-        });
-        return Array.from(prog).filter(g => !esc.has(g)).sort();
-    }
-
-    // Tocar la tarjeta "Faltantes" muestra solo lo que falta de la ruta activa.
-    function verFaltantesRutaRS() {
-        const ruta = document.getElementById('inpUbic').value.toUpperCase().trim();
-        if (!ruta) return;
-        const falt = faltantesRutaRS(ruta);
-        document.getElementById('afRuta').textContent = ruta;
-        document.getElementById('afResumen').textContent = `${falt.length} faltantes`;
-        document.getElementById('afContenido').innerHTML = falt.length
-            ? falt.map(g => `<span style="display:inline-block; background:var(--bg); color:#ef4444; border:1px solid #ef444455; border-radius:6px; padding:4px 8px; margin:2px; font-size:11px; font-family:monospace; font-weight:700;">${escHtmlRS(g)}</span>`).join('')
-            : '<div style="font-size:13px; color:var(--success); padding:10px; font-weight:800;">✅ No falta ninguno</div>';
-        document.getElementById('modalAgregarFaltantesRuta').style.display = 'flex';
-    }
-
-    // "Usar otra ruta": no se puede escanear esta ruta sin elegir una opción,
-    // así que se limpia la ruta activa y se pide otra.
-    function cancelarReescaneoRuta() {
-        cerrarModalesReescaneoRS();
-        reescaneoPendiente = null;
-        document.getElementById('inpScan').value = '';
-        sincronizarControlesEspejo('ubic', '');
-        const dr = document.getElementById('dispRuta'); if (dr) dr.textContent = '-';
-        actualizarUIRutaLocal();
-        document.getElementById('inpUbic').focus();
-    }
-    function volverModalReescaneoRuta() {
-        document.getElementById('modalReescaneoConfirm').style.display = 'none';
-        document.getElementById('modalReescaneoRuta').style.display = 'flex';
-    }
-
-    // --- Opción 1: volver a escanear (doble confirmación) ---
-    function elegirReescanearRuta() {
-        if (!reescaneoPendiente) return cancelarReescaneoRuta();
-        document.getElementById('rcCant').textContent = reescaneoPendiente.previos.length;
-        document.getElementById('rcRuta').textContent = reescaneoPendiente.ruta;
-        document.getElementById('modalReescaneoRuta').style.display = 'none';
-        document.getElementById('modalReescaneoConfirm').style.display = 'flex';
-    }
-
-    function confirmarReescaneoRuta() {
-        const p = reescaneoPendiente; if (!p) return cancelarReescaneoRuta();
-        // Si otra persona ya decidió esta ruta en el turno, no borrar de nuevo.
-        if (decisionRutaVigenteRF(p.ruta, p.jornada)) { cerrarModalesReescaneoRS(); reanudarEscaneoPendienteRS(); return; }
-        const btn = document.getElementById('btnConfirmarReescaneo');
-        btn.disabled = true; btn.textContent = 'Eliminando...';
-
-        const respaldo = {}, upd = {};
-        p.previos.forEach(e => {
-            const copia = Object.assign({}, e); delete copia.key;
-            respaldo[e.key] = copia;
-            upd['escaneos_compartidos/' + e.key] = null;
-        });
-        const hora = obtenerFechaYHoraActual();
-        const respaldoId = rtdb.ref('reescaneos_respaldo').push().key;
-        const decision = {
-            ruta: p.ruta, jornada: p.jornada, accion: 'REESCANEAR', jornadaOrigen: p.jornadaOrigen,
-            usuario: usuarioActivo || '', hora: hora, ts: Date.now(), eliminados: p.previos.length, respaldoId: respaldoId
-        };
-        upd['reescaneos_respaldo/' + respaldoId] = Object.assign({ total: p.previos.length, registros: respaldo }, decision);
-        upd['rutas_turno_decision/' + claveRutaTurnoRF(p.ruta)] = decision;
-        upd['rutas_turno_log/' + rtdb.ref('rutas_turno_log').push().key] = decision;
-
-        rtdb.ref().update(upd).then(() => {
-            rutasTurnoDecisionCache[claveRutaTurnoRF(p.ruta)] = decision;
-            btn.disabled = false; btn.textContent = 'Confirmar y eliminar';
-            cerrarModalesReescaneoRS();
-            actualizarUIRutaLocal();
-            reanudarEscaneoPendienteRS();
-        }).catch(err => {
-            btn.disabled = false; btn.textContent = 'Confirmar y eliminar';
-            alert('No se pudo reiniciar la ruta: ' + err.message);
-        });
-    }
-
-    // --- Opción 2: agregar faltantes ---
-    function elegirAgregarFaltantesRuta() {
-        const p = reescaneoPendiente; if (!p) return cancelarReescaneoRuta();
-
-        const faltantes = faltantesRutaRS(p.ruta);
-        const yaEsc = new Set(p.previos.map(e => e.guiaOriginal || e.guia));
-
-        const decision = {
-            ruta: p.ruta, jornada: p.jornada, accion: 'AGREGAR', jornadaOrigen: p.jornadaOrigen,
-            usuario: usuarioActivo || '', hora: obtenerFechaYHoraActual(), ts: Date.now(),
-            escaneadas: yaEsc.size, faltantes: faltantes.length
-        };
-        const upd = {};
-        upd['rutas_turno_decision/' + claveRutaTurnoRF(p.ruta)] = decision;
-        upd['rutas_turno_log/' + rtdb.ref('rutas_turno_log').push().key] = decision;
-        rutasTurnoDecisionCache[claveRutaTurnoRF(p.ruta)] = decision;
-        rtdb.ref().update(upd).catch(err => console.warn('No se pudo guardar la decisión de ruta:', err));
-        actualizarUIRutaLocal();
-
-        document.getElementById('afRuta').textContent = p.ruta;
-        document.getElementById('afResumen').textContent = `${faltantes.length} faltantes`;
-        document.getElementById('afContenido').innerHTML = faltantes.length
-            ? faltantes.map(g => `<span style="display:inline-block; background:var(--bg); color:#ef4444; border:1px solid #ef444455; border-radius:6px; padding:4px 8px; margin:2px; font-size:11px; font-family:monospace; font-weight:700;">${escHtmlRS(g)}</span>`).join('')
-            : '<div style="font-size:13px; color:var(--success); padding:10px; font-weight:800;">✅ No falta ninguno</div>';
-
-        document.getElementById('modalReescaneoRuta').style.display = 'none';
-        document.getElementById('modalAgregarFaltantesRuta').style.display = 'flex';
-    }
-
-    function continuarAgregarFaltantesRuta() {
-        cerrarModalesReescaneoRS();
-        reanudarEscaneoPendienteRS();
-    }
-
     function abrirModalSeleccionRuta(candidatos, callback) {
         _pendingSeleccionRuta = { candidatos, callback };
         const cont = document.getElementById('listaSeleccionRuta');
@@ -5355,22 +4970,10 @@
         document.getElementById('dispSec').textContent = nuevoRegistroRuta.sec;
         document.getElementById('dispLast').textContent = val;
 
-        // Guardado atómico: la clave es única por turno + folio. Si dos personas escanean
-        // el mismo folio a la vez, la transacción deja pasar solo a una; la otra recibe "ya escaneado".
-        const claveAtomica = 'RT_' + obtenerJornadaLogica(new Date()) + '_' + String(val).replace(/[.#$\/\[\]]/g, '_');
-        rtdb.ref("escaneos_compartidos/" + claveAtomica).transaction(actual => (actual ? undefined : nuevoRegistroRuta)).then((res) => {
-            if (!res.committed) {
-                playBeep(300);
-                mostrarModalRutaAlert('error', '⚠️ YA ESCANEADO', `El folio <b>${val}</b> acaba de ser registrado por otro usuario.`, 3000);
-                inp.value = ''; inp.focus();
-                return;
-            }
+        rtdb.ref("escaneos_compartidos").push(nuevoRegistroRuta).then(() => {
             emitirSonidoCoincidenciaRuta();
             mostrarModalRutaAlert('success', '✅ REGISTRADO', `Folio <b>${val}</b> verificado en ruta.`, 1500);
             inp.value = ""; inp.focus();
-        }).catch(err => {
-            mostrarModalRutaAlert('error', '❌ ERROR AL GUARDAR', `No se pudo registrar el folio <b>${val}</b>: ${err.message}`, 4000);
-            inp.focus();
         });
     }
 
@@ -5569,10 +5172,6 @@
 
             const jornadaActual = obtenerJornadaLogica(new Date());
 
-            // Ruta ya escaneada en un turno anterior: preguntar volver a escanear / agregar faltantes.
-            if (verificarReescaneoRuta(valOriginal, rutaActualTarget, jornadaActual)) { inp.value = ''; return; }
-            const rutaEnAgregar = rutaEnModoAgregarRF(rutaActualTarget);
-
             if (zonaActivaTarget.startsWith('PL')) {
                 const zonaDuplicada = scans.find(e => 
                     e.zona === zonaActivaTarget && 
@@ -5587,8 +5186,7 @@
                 }
             }
 
-            // En modo "Agregar faltantes" lo escaneado en el turno anterior de esta ruta cuenta como ya escaneado.
-            const idxDup = scans.findIndex(e => (e.guia === val || e.guiaOriginal === val) && !(e.cat && e.cat.startsWith("IMPRESO")) && e.hora && (obtenerJornadaLogica(parsearHoraAObj(e.hora)) === jornadaActual || (rutaEnAgregar && e.modo === 'VALIDAR_RUTA' && normRutaRF(e.ubic) === rutaActualTarget)));
+            const idxDup = scans.findIndex(e => (e.guia === val || e.guiaOriginal === val) && !(e.cat && e.cat.startsWith("IMPRESO")) && e.hora && obtenerJornadaLogica(parsearHoraAObj(e.hora)) === jornadaActual);
             
             if(idxDup !== -1) {
                 inp.value = '';
@@ -5785,14 +5383,12 @@
         inp.focus();
     }
 
-    let _timerToastAgil = null;
-    function mostrarToastEscaneoAgil(texto, colorFondo, duracionMs) {
+    function mostrarToastEscaneoAgil(texto, colorFondo) {
         const t = document.getElementById('toast');
-        clearTimeout(_timerToastAgil);
         t.textContent = texto;
         t.style.background = colorFondo || "#f97316";
         t.style.display = "block";
-        _timerToastAgil = setTimeout(() => { t.style.display = "none"; t.textContent = "ÉXITO ✓"; t.style.background = "#10b981"; }, duracionMs || 1800);
+        setTimeout(() => { t.style.display = "none"; t.textContent = "ÉXITO ✓"; t.style.background = "#10b981"; }, 1800);
     }
 
     // Menú lateral: permanece oculto (fuera de pantalla) y solo aparece al abrirlo.
