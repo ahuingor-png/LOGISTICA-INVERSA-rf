@@ -5470,7 +5470,7 @@
             // procesara aquí quedaría guardado como si fuera un escaneo (el bug de
             // "PL registrados como guía") y el siguiente escaneo se tomaría como
             // ubicación. Se rechaza y se pide escanear la guía.
-            if (val.startsWith("PL")) {
+            if (esUbicacionAgil(val)) {
                 inp.value = '';
                 playBeep(200);
                 mostrarToastEscaneoAgil(`⚠️ ${val} es una UBICACIÓN. Escanea primero la GUÍA`, "#ef4444");
@@ -5751,8 +5751,8 @@
 
         // La ubicación debe ser un código de zona/rack tipo "PL" (ej. PL05).
         // Si no cumple, se rechaza y se deja el modal abierto para reintentar.
-        if (!ubicacionEscaneada.startsWith("PL")) {
-            mostrarToastEscaneoAgil(`❌ UBICACIÓN INVÁLIDA: debe empezar con "PL"`, "#ef4444");
+        if (!esUbicacionAgil(ubicacionEscaneada)) {
+            mostrarToastEscaneoAgil(`❌ UBICACIÓN INVÁLIDA: debe empezar con PL, EST, ESTS o XD`, "#ef4444");
             inpModal.value = '';
             inpModal.focus();
             return;
@@ -6477,6 +6477,9 @@
         }
     }
 
+    // Prefijos de ubicación válidos en Escaneo ágil (EST incluye ESTS).
+    function esUbicacionAgil(codigo) { return /^(PL|EST|XD)/.test(codigo); }
+
     function validarRastreo(codigoOriginal) {
         const code = limpiarCodigo(codigoOriginal);
         if (!code) return false;
@@ -6484,6 +6487,7 @@
         if (document.getElementById('chkModoForzar').checked || modoValidarRutaActivo || modoImpresionActivo || modoEtiquetaFolioActivo || (modoControlSeguridadActivo && cdvModo === 'CDVES')) return true;
         
         if (code.startsWith("PL")) return true;
+        if (modoEscaneoAgilActivo && esUbicacionAgil(code)) return true;
 
         return Object.values(reglasDinamicas).some(reglaObj => {
             try {
