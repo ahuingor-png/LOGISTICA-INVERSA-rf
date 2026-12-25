@@ -291,6 +291,12 @@
         .fila-modal-preview { margin: 10px 0 18px; font-size: 12px; color: var(--text-muted); }
         .fila-modal-preview b { color: var(--text-main); letter-spacing: 0.5px; }
         .fila-modal-acciones { display: flex; gap: 10px; }
+        .mov-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+        .mov-tabs button { flex: 1; padding: 9px 4px; font-size: 12px; font-weight: 800; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text-muted); cursor: pointer; }
+        .mov-tabs button.activo { border-color: var(--primary); color: var(--primary); background: rgba(79,70,229,0.10); }
+        .mov-caja { max-height: 170px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; text-align: left; font-size: 12px; color: var(--text-main); }
+        .mov-item { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-bottom: 1px solid var(--border); cursor: pointer; }
+        .mov-item span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
         .fila-btn { flex: 1; height: 44px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform .1s, filter .15s; }
         .fila-btn:active { transform: scale(0.98); }
         .fila-btn-sec { background: var(--bg); color: var(--text-main); border: 1px solid var(--border); }
@@ -1301,7 +1307,7 @@
     </div>
     <div class="side-menu-body">
         <div class="side-menu-section-title">Módulo</div>
-        <button class="side-menu-item" onclick="cerrarMenuLateral(); abrirSelectorModo();"><svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg><span>Repros</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <button class="side-menu-item" onclick="cerrarMenuLateral(); elegirModoOperativo('repro');"><svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg><span>Repros</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
         <button class="side-menu-item" onclick="cerrarMenuLateral(); senderTipoConfirmado=false; elegirModoOperativo('sender');"><svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg><span>Sender</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
 
         <div class="side-menu-section-title">Modo de escaneo</div>
@@ -1335,9 +1341,9 @@
                 </span>
             </label>
             <label class="menu-toggle-row">
-                <span class="mtr-label"><span class="mtr-icon"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg></span><span class="mtr-text"><span class="mtr-name">Etiqueta folio</span><span class="mtr-desc">Imprime código de barras del folio (RET/DEV)</span></span></span>
+                <span class="mtr-label"><span class="mtr-icon"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg></span><span class="mtr-text"><span class="mtr-name">Consultar ruta</span><span class="mtr-desc">Muestra la ruta sin registrar nada</span></span></span>
                 <span class="side-switch">
-                    <input type="checkbox" role="switch" id="chkModoEtiquetaFolio" aria-label="Etiqueta folio" onchange="toggleModoEtiquetaFolio(); actualizarPanelUltimosPL();">
+                    <input type="checkbox" role="switch" id="chkConsultaRuta" aria-label="Consultar ruta" onchange="toggleConsultaRuta(); actualizarPanelUltimosPL();">
                     <span class="slider"></span>
                 </span>
             </label>
@@ -1358,14 +1364,7 @@
                 </span>
             </label>
 
-        <div class="side-menu-section-title">Reconocimiento y vista</div>
-            <label class="menu-toggle-row">
-                <span class="mtr-label"><span class="mtr-icon"><svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg></span><span class="mtr-text"><span class="mtr-name">Reconocer liquidación</span><span class="mtr-desc">Detecta guías en liquidación al escanear</span></span></span>
-                <span class="side-switch">
-                    <input type="checkbox" role="switch" id="chkReconocer" checked aria-label="Reconocer liquidación" onchange="toggleReconocer()">
-                    <span class="slider"></span>
-                </span>
-            </label>
+        <div class="side-menu-section-title">Vista</div>
             <label class="menu-toggle-row">
                 <span class="mtr-label"><span class="mtr-icon"><svg class="ico" aria-hidden="true"><use href="#i-eyeoff"/></svg></span><span class="mtr-text"><span class="mtr-name">Ocultar últimos PL</span><span class="mtr-desc">Oculta el panel de últimos PL escaneados</span></span></span>
                 <span class="side-switch">
@@ -1419,6 +1418,10 @@
     </div>
 
     <div class="scan-box">
+        <label id="rowAgilRuta" style="display:none; align-items:center; gap:8px; margin-bottom:8px; font-size:13px; font-weight:800; color:var(--text-main); cursor:pointer;">
+            <input type="checkbox" id="chkAgilRuta" onchange="actualizarAgilRuta(); document.getElementById('inpScan').focus();">
+            Escaneo ágil en ruta (guía y luego PL / EST / XD)
+        </label>
         <div class="input-group">
             <input type="text" id="inpScan" class="main-input" placeholder="ESCANEÉ AQUÍ..." autofocus autocomplete="off">
             <button class="btn-manual" onclick="procesarEscaneo()">✓</button>
@@ -1644,25 +1647,19 @@
     </div>
 </div>
 
-<div id="modalLiquidacionRF" class="modal modal-blur" style="z-index: 9000;">
-    <div class="modal-content" style="max-width: 360px;">
-        <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 10px;">
-            <span style="font-size: 24px;">💸</span>
-            <div>
-                <h4 style="color:var(--warning); font-weight:900;">LIQUIDACIÓN DETECTADA</h4>
-                <p id="lblLiqRFInfo" style="font-size: 11px; color: var(--text-muted);"></p>
-            </div>
+<!-- MODAL RUTA ENCONTRADA (escaneo general contra la Base General) -->
+<div id="modalRutaEncontrada" class="modal modal-blur" style="z-index: 9100;">
+    <div class="modal-content" style="max-width: 360px; text-align: center;">
+        <h4 style="color:var(--primary); font-weight:900; margin-bottom:6px;">📍 RUTA ENCONTRADA</h4>
+        <div id="lblRutaEncGuia" style="font-size:16px; font-weight:900; color:var(--text-main); margin-bottom:8px; word-break:break-all;"></div>
+        <div style="background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-md); padding:10px; margin-bottom:10px;">
+            <div id="lblRutaEncDia" style="font-size:20px; font-weight:900; color:var(--text-main);"></div>
+            <div id="lblRutaEncDetalle" style="font-size:12px; font-weight:800; color:var(--text-muted);"></div>
         </div>
-        <div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 8px 10px; margin-bottom: 10px; text-align:center;">
-            <div style="font-size:10px; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">📦 Seguimiento</div>
-            <div id="lblLiqRFGuia" style="font-size:16px; font-weight:900; color:var(--text-main);"></div>
-        </div>
-        <p style="font-size:11px; font-weight:800; margin-bottom:8px; text-align:center;">¿Cómo quieres guardar este folio?</p>
-        <div style="display:flex; flex-direction:column; gap:8px;">
-            <button onclick="resolverLiquidacionRF('RET')" style="padding:12px; border:none; border-radius:8px; background:var(--primary); color:#fff; font-weight:900; font-size:13px; cursor:pointer;">RET adelante<br><span id="lblLiqRFRet" style="font-size:11px; font-weight:700; opacity:0.9;"></span></button>
-            <button onclick="resolverLiquidacionRF('DEV')" style="padding:12px; border:none; border-radius:8px; background:var(--warning); color:#fff; font-weight:900; font-size:13px; cursor:pointer;">DEV al final<br><span id="lblLiqRFDev" style="font-size:11px; font-weight:700; opacity:0.9;"></span></button>
-            <button onclick="resolverLiquidacionRF('')" style="padding:10px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text-main); font-weight:800; font-size:12px; cursor:pointer;">Guardar sin marca</button>
-            <button onclick="resolverLiquidacionRF('CANCELAR')" style="padding:8px; border:none; background:transparent; color:var(--danger); font-weight:800; font-size:11px; cursor:pointer;">Cancelar (no registrar)</button>
+        <p style="font-size:12px; font-weight:800; margin-bottom:10px;">¿Quieres tomarlo en el inventario?</p>
+        <div style="display:flex; gap:8px;">
+            <button onclick="resolverRutaEncontrada(false)" style="flex:1; padding:14px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--danger); font-weight:900; cursor:pointer;">NO</button>
+            <button onclick="resolverRutaEncontrada(true)" style="flex:1; padding:14px; border:none; border-radius:8px; background:var(--primary); color:#fff; font-weight:900; cursor:pointer;">SÍ, TOMAR</button>
         </div>
     </div>
 </div>
@@ -1841,18 +1838,11 @@
     </div>
 </div>
 
-<div id="modalEtiquetaFolio" class="modal modal-blur" style="z-index: 6050;">
-    <div class="modal-content" style="max-width: 360px; text-align: center; border: 3px solid var(--print-color);">
-        <div style="font-size: 30px; margin-bottom: 8px;">🏷️</div>
-        <h4 style="color:var(--print-color); font-weight:900; margin-bottom: 4px;">ETIQUETA DE FOLIO</h4>
-        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Folio escaneado:</p>
-        <p id="txtEtiquetaFolio" style="font-size: 16px; font-weight: 900; color: var(--text-main); word-break: break-all; margin-bottom: 14px;"></p>
-        <div style="display:flex; flex-direction:column; gap:8px;">
-            <button onclick="elegirSufijoEtiquetaFolio('RET')" style="background:#f59e0b; color:white; border:none; padding:14px; border-radius:10px; font-weight:900; font-size:15px;">➕ RET AL INICIO</button>
-            <button onclick="elegirSufijoEtiquetaFolio('DEV')" style="background:#8b5cf6; color:white; border:none; padding:14px; border-radius:10px; font-weight:900; font-size:15px;">➕ DEV AL FINAL</button>
-            <button onclick="elegirSufijoEtiquetaFolio('')" style="background:var(--print-color); color:white; border:none; padding:14px; border-radius:10px; font-weight:900; font-size:15px;">🖨️ IMPRIMIR SIN NADA</button>
-            <button onclick="cerrarModalEtiquetaFolio()" style="background:var(--bg); color:var(--text-main); border:1px solid var(--border); padding:10px; border-radius:10px; font-weight:800;">CANCELAR</button>
-        </div>
+<div id="modalConsultaRuta" class="modal modal-blur" style="z-index: 6050;" onclick="cerrarConsultaRuta()">
+    <div id="cajaConsultaRuta" class="modal-content" style="max-width: 360px; text-align: center; border: 3px solid var(--primary);">
+        <div id="tituloConsultaRuta" style="font-size: 13px; font-weight: 900; color: var(--text-muted);"></div>
+        <div id="rutaConsultaRuta" style="font-size: 32px; font-weight: 900; margin: 8px 0; word-break: break-word;"></div>
+        <div id="detalleConsultaRuta" style="font-size: 13px; font-weight: 700; color: var(--text-muted); white-space: pre-line;"></div>
     </div>
 </div>
 
@@ -1898,24 +1888,36 @@
 
 <!-- MODAL MOVER PL DE FILA (zona Posterior - IL) -->
 <div id="modalMoverPL" class="modal modal-blur" style="z-index: 6450;">
-    <div class="modal-content fila-modal" role="dialog" aria-modal="true" aria-labelledby="movPLTitulo">
+    <div class="modal-content fila-modal" style="max-height:92vh; overflow-y:auto;" role="dialog" aria-modal="true" aria-labelledby="movPLTitulo">
         <div class="fila-modal-icono">
             <svg class="ico" aria-hidden="true" style="width:26px;height:26px;"><use href="#i-repeat"/></svg>
         </div>
         <div class="fila-modal-zona">Posterior - IL</div>
-        <h4 class="fila-modal-titulo" id="movPLTitulo">Mover PL de fila</h4>
-        <p class="fila-modal-sub">Escanea el PL y elige la fila destino. Se mueven todos los escaneos activos que están en ese PL.</p>
+        <h4 class="fila-modal-titulo" id="movPLTitulo">Mover PL</h4>
+        <p class="fila-modal-sub" id="movPLSub"></p>
+        <div class="mov-tabs">
+            <button type="button" id="movTabFila" onclick="cambiarModoMoverPL('fila')">Cambiar de fila</button>
+            <button type="button" id="movTabPL" onclick="cambiarModoMoverPL('pl')">Pasar a otro PL</button>
+        </div>
+        <div id="movPLForm">
 
-        <input type="text" id="inpMovPL" class="main-input" placeholder="ESCANEA EL PL..." autocomplete="off" style="width:100%; box-sizing:border-box; margin-bottom:8px; text-transform:uppercase; text-align:center;" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,''); actualizarResumenMoverPL();" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('inpMovFila').focus();}">
+        <input type="text" id="inpMovPL" class="main-input" placeholder="ESCANEA EL PL..." autocomplete="off" style="width:100%; box-sizing:border-box; margin-bottom:8px; text-transform:uppercase; text-align:center;" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,''); actualizarResumenMoverPL();" onkeydown="if(event.key==='Enter'){event.preventDefault();enfocarDestinoMoverPL();}">
 
         <div id="movPLResumen" style="min-height:38px; margin-bottom:10px; padding:8px 10px; border:1px solid var(--border); border-radius:10px; background:var(--bg); font-size:12px; color:var(--text-muted); text-align:left;">Escanea o escribe un PL.</div>
 
+        <div id="movZonaPL" style="display:none;">
+            <div id="movPLLista"></div>
+            <input type="text" id="inpMovDestPL" class="main-input" placeholder="PL DESTINO..." autocomplete="off" style="width:100%; box-sizing:border-box; margin-bottom:12px; text-transform:uppercase; text-align:center;" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,''); actualizarResumenMoverPL();" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmarMoverPL();}">
+        </div>
         <div class="fila-modal-grupo" id="movFilaGrupo">
             <span class="fila-modal-pref">ZPIL-</span>
             <input type="text" id="inpMovFila" maxlength="3" placeholder="B" autocomplete="off" aria-label="Fila destino" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,''); this.parentNode.classList.remove('error'); actualizarResumenMoverPL();" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmarMoverPL();}">
         </div>
         <div class="fila-modal-preview" id="movPLPreview">Fila destino: <b>ZPIL-</b></div>
-        <div class="fila-modal-acciones">
+        </div>
+        <div id="movPLConservar" style="display:none;"></div>
+        <div id="movPLHistorial"></div>
+        <div class="fila-modal-acciones" id="movPLAcciones">
             <button type="button" class="fila-btn fila-btn-sec" onclick="cerrarModalMoverPL()">Cerrar</button>
             <button type="button" class="fila-btn fila-btn-pri" id="btnConfirmarMoverPL" onclick="confirmarMoverPL()">Mover</button>
         </div>
@@ -1939,6 +1941,18 @@
         <div class="fila-modal-acciones">
             <button type="button" class="fila-btn fila-btn-sec" onclick="cerrarModalFilaPIL()">Cancelar</button>
             <button type="button" class="fila-btn fila-btn-pri" onclick="confirmarModalFilaPIL()">Guardar fila</button>
+        </div>
+    </div>
+</div>
+
+<div id="modalAgilRutaPL" class="modal modal-blur" style="z-index: 6300;">
+    <div class="modal-content" style="max-width: 360px; text-align: center; border: 3px solid #f97316;">
+        <h4 style="color:#f97316; font-weight:900; margin-bottom: 6px;">ESCANEA PL / EST / XD</h4>
+        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Guía <b id="txtAgilRutaGuia" style="color:var(--text-main);"></b> · Ruta <b id="txtAgilRutaRuta" style="color:var(--text-main);"></b></p>
+        <input type="text" id="inpAgilRutaPL" class="main-input" placeholder="PL / EST / XD..." autocomplete="off" style="margin-bottom: 12px; width:100%; box-sizing:border-box;" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmarAgilRutaPL();}">
+        <div style="display:flex; gap:8px;">
+            <button type="button" onclick="cancelarAgilRuta()" style="flex:1; background: var(--bg); color: var(--text-main); border: 1px solid var(--border); padding: 10px; border-radius: 8px; font-weight: 800;">CANCELAR</button>
+            <button type="button" onclick="confirmarAgilRutaPL()" style="flex:1; background: #f97316; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 800;">✅ GUARDAR</button>
         </div>
     </div>
 </div>
@@ -2150,8 +2164,6 @@
 
     let modoValidarRutaActivo = false;
     let modoImpresionActivo = false; 
-    let modoEtiquetaFolioActivo = false; // Modo "Etiqueta folio": escanea folio -> RET / DEV / nada -> imprime código de barras + folio
-    let folioEtiquetaPendiente = null;
     let modoControlSeguridadActivo = false;
     // Modo "Escaneos CD VES": reutiliza por completo el motor de Modo Ruta,
     // fijando automáticamente Ubicación = RUTA_FIJA_CDVES ("1001") y
@@ -2624,7 +2636,7 @@
         if (!esZonaPosteriorIL(z)) return false;
         if (typeof modoOperativo !== 'undefined' && modoOperativo === 'sender') return false;
         // El escaneo ágil SÍ usa fila (Guía + PL + fila de la zona Posterior - IL).
-        return !(modoValidarRutaActivo || modoImpresionActivo || modoEtiquetaFolioActivo ||
+        return !(modoValidarRutaActivo || modoImpresionActivo ||
                  modoControlSeguridadActivo || modoCDVESActivo);
     }
     let filaPILLetra = '';
@@ -2681,7 +2693,9 @@
         document.getElementById('inpMovPL').value = '';
         document.getElementById('inpMovFila').value = '';
         document.getElementById('movFilaGrupo').classList.remove('error');
-        actualizarResumenMoverPL();
+        document.getElementById('inpMovDestPL').value = '';
+        movPLCargado = '';
+        cambiarModoMoverPL('fila');
         m.style.display = 'flex';
         setTimeout(() => document.getElementById('inpMovPL').focus(), 50);
     }
@@ -2691,7 +2705,156 @@
         const sc = document.getElementById('inpScan');
         if (sc) sc.focus();
     }
+    let movModo = 'fila';            // 'fila' | 'pl'
+    let movExcluidos = new Set();    // keys desmarcadas en "Pasar a otro PL"
+    let movPLCargado = '';
+
+    function cambiarModoMoverPL(modo) {
+        movModo = modo;
+        document.getElementById('movTabFila').classList.toggle('activo', modo === 'fila');
+        document.getElementById('movTabPL').classList.toggle('activo', modo === 'pl');
+        document.getElementById('movZonaPL').style.display = modo === 'pl' ? 'block' : 'none';
+        document.getElementById('movFilaGrupo').style.display = modo === 'fila' ? '' : 'none';
+        document.getElementById('movPLPreview').style.display = modo === 'fila' ? '' : 'none';
+        document.getElementById('movPLSub').textContent = modo === 'fila'
+            ? 'Escanea el PL y elige la fila destino. Se mueven todos sus escaneos activos.'
+            : 'Escanea el PL origen, marca qué mover y escanea el PL destino.';
+        document.getElementById('btnConfirmarMoverPL').style.marginTop = '0';
+        volverMoverPL();
+        actualizarResumenMoverPL();
+    }
+    function enfocarDestinoMoverPL() {
+        document.getElementById(movModo === 'pl' ? 'inpMovDestPL' : 'inpMovFila').focus();
+    }
+    function volverMoverPL() {
+        document.getElementById('movPLForm').style.display = '';
+        document.getElementById('movPLAcciones').style.display = '';
+        document.getElementById('movPLConservar').style.display = 'none';
+    }
+    function bultosDeLista(l) { return l.reduce((a, x) => a + (parseInt(x.bul) || 1), 0); }
+    function resumenCantPL(l) { return l.length + ' folios · ' + bultosDeLista(l) + ' bultos'; }
+
+    // El movimiento cuenta en la jornada actual: se renueva "hora" y se guarda la original.
+    function marcarMovimientoPL(cambios, x, ahora, detalle) {
+        cambios[x.key + '/horaOriginal'] = x.horaOriginal || x.hora || '';
+        cambios[x.key + '/hora'] = ahora;
+        cambios[x.key + '/movidoHora'] = ahora;
+        cambios[x.key + '/movidoPor'] = usuarioActivo;
+        cambios[x.key + '/movidoDetalle'] = detalle;
+    }
+    // Refleja el cambio de inmediato, sin esperar a que la nube lo devuelva.
+    function aplicarCambiosLocalesPL(cambios) {
+        Object.keys(cambios).forEach(ruta => {
+            const [key, campo] = ruta.split('/');
+            const x = scansGeneral.find(s => s.key === key);
+            if (!x) return;
+            if (cambios[ruta] === null) delete x[campo]; else x[campo] = cambios[ruta];
+        });
+        actualizarPanelUltimosPL();
+    }
+    function pintarHistorialMoverPL() {
+        const cont = document.getElementById('movPLHistorial');
+        const jornada = obtenerJornadaLogica(new Date());
+        const grupos = {};
+        scansGeneral.forEach(s => {
+            if (!s.movidoHora || obtenerJornadaLogica(parsearHoraAObj(s.movidoHora)) !== jornada) return;
+            const k = s.movidoHora + '|' + s.movidoDetalle + '|' + s.movidoPor;
+            (grupos[k] = grupos[k] || []).push(s);
+        });
+        const lista = Object.values(grupos).sort((a, b) => parsearHoraAObj(b[0].movidoHora) - parsearHoraAObj(a[0].movidoHora));
+        cont.innerHTML = !lista.length ? '' :
+            '<div style="font-size:12px; font-weight:800; text-align:left; margin-bottom:4px; color:var(--text-main);">Movimientos de esta jornada</div><div class="mov-caja" style="max-height:110px;">' +
+            lista.map(g => '<div style="padding:6px 10px; border-bottom:1px solid var(--border);"><b>' + escHtmlRS(g[0].movidoDetalle) + '</b><br><span style="color:var(--text-muted)">' + resumenCantPL(g) + ' · ' + escHtmlRS(g[0].movidoPor) + ' · ' + escHtmlRS(g[0].movidoHora) + '</span></div>').join('') + '</div>';
+    }
+    function marcarItemMoverPL(chk) {
+        if (chk.checked) movExcluidos.delete(chk.value); else movExcluidos.add(chk.value);
+        actualizarResumenMoverPL();
+    }
+    function marcarTodosMoverPL(marcar) {
+        const pl = document.getElementById('inpMovPL').value.trim().toUpperCase();
+        movExcluidos = new Set(marcar ? [] : escaneosActivosDePL(pl).map(x => x.key));
+        actualizarResumenMoverPL();
+    }
+    function pintarListaMoverPL(lista) {
+        const cont = document.getElementById('movPLLista');
+        const previo = cont.querySelector('.mov-caja');
+        const scroll = previo ? previo.scrollTop : 0;
+        if (!lista.length) { cont.innerHTML = ''; return; }
+        const todos = lista.every(x => !movExcluidos.has(x.key));
+        cont.innerHTML = '<div class="mov-caja"><label class="mov-item"><input type="checkbox" ' + (todos ? 'checked' : '') + ' onchange="marcarTodosMoverPL(this.checked)"><span>Todos</span></label>' +
+            lista.map(x => '<label class="mov-item"><input type="checkbox" value="' + escHtmlRS(x.key) + '" ' + (movExcluidos.has(x.key) ? '' : 'checked') + ' onchange="marcarItemMoverPL(this)"><span>' + escHtmlRS(x.guia) + '</span><span>' + (parseInt(x.bul) || 1) + ' bul.</span></label>').join('') + '</div>';
+        cont.querySelector('.mov-caja').scrollTop = scroll;
+    }
+    function confirmarTrasladoPL() {
+        const inpO = document.getElementById('inpMovPL');
+        const inpD = document.getElementById('inpMovDestPL');
+        const origen = inpO.value.trim().toUpperCase();
+        const destino = inpD.value.trim().toUpperCase();
+        if (!origen) { inpO.focus(); return; }
+        const lista = escaneosActivosDePL(origen);
+        if (!lista.length) { playBeep(200); alert('No hay escaneos activos en el PL ' + origen + '.'); return; }
+        const sel = lista.filter(x => !movExcluidos.has(x.key));
+        if (!sel.length) { playBeep(200); alert('Marca al menos un escaneo para mover.'); return; }
+        if (!destino) { inpD.focus(); return; }
+        if (destino === origen) { playBeep(200); alert('El PL destino debe ser distinto al origen.'); inpD.select(); return; }
+
+        if (sel.length === lista.length) {
+            if (confirm('¿Mover los ' + resumenCantPL(sel) + ' de ' + origen + ' a ' + destino + '?')) ejecutarTrasladoPL(origen, destino, sel);
+            return;
+        }
+        const quedan = lista.filter(x => movExcluidos.has(x.key));
+        const enDestino = escaneosActivosDePL(destino);
+        const box = document.getElementById('movPLConservar');
+        box.innerHTML = '<p style="font-weight:800; font-size:14px; color:var(--text-main);">No estás moviendo todo. ¿Conservar los dos PL?</p>' +
+            '<div class="mov-caja" style="padding:10px;"><b>' + origen + '</b>: ' + resumenCantPL(quedan) + '<br><b>' + destino + '</b>: ' + resumenCantPL(enDestino.concat(sel)) + '</div>' +
+            '<button type="button" class="fila-btn fila-btn-pri" id="movBtnDos" style="width:100%; margin-bottom:8px;">Sí, conservar los dos</button>' +
+            '<button type="button" class="fila-btn fila-btn-sec" id="movBtnTodo" style="width:100%; margin-bottom:8px;">No, mover todo a ' + destino + '</button>' +
+            '<button type="button" class="fila-btn fila-btn-sec" style="width:100%; margin-bottom:10px;" onclick="volverMoverPL()">Volver</button>';
+        document.getElementById('movBtnDos').onclick = () => ejecutarTrasladoPL(origen, destino, sel);
+        document.getElementById('movBtnTodo').onclick = () => ejecutarTrasladoPL(origen, destino, lista);
+        document.getElementById('movPLForm').style.display = 'none';
+        document.getElementById('movPLAcciones').style.display = 'none';
+        box.style.display = 'block';
+    }
+    function ejecutarTrasladoPL(origen, destino, items) {
+        // Si el PL destino ya tiene escaneos, los movidos toman su zona y fila.
+        const ref = escaneosActivosDePL(destino)[0];
+        const ahora = obtenerFechaYHoraActual();
+        const cambios = {};
+        items.forEach(x => {
+            cambios[x.key + '/ubic'] = destino;
+            cambios[x.key + '/ubicAnterior'] = origen;
+            if (ref) {
+                cambios[x.key + '/zona'] = ref.zona || '-';
+                cambios[x.key + '/fila'] = ref.fila || null;
+            }
+            marcarMovimientoPL(cambios, x, ahora, origen + ' → ' + destino);
+        });
+        const botones = document.querySelectorAll('#movPLConservar button, #btnConfirmarMoverPL');
+        botones.forEach(b => b.disabled = true);
+        rtdb.ref('escaneos_compartidos').update(cambios).then(() => {
+            botones.forEach(b => b.disabled = false);
+            playBeep(800);
+            aplicarCambiosLocalesPL(cambios);
+            document.getElementById('inpMovPL').value = '';
+            document.getElementById('inpMovDestPL').value = '';
+            movPLCargado = '';
+            volverMoverPL();
+            actualizarResumenMoverPL();
+            document.getElementById('inpMovPL').focus();
+            mostrarToastEscaneoAgil('✅ ' + origen + ' → ' + destino + ' · ' + items.length + ' escaneo(s)');
+        }).catch(err => {
+            botones.forEach(b => b.disabled = false);
+            console.error('Error pasando escaneos a otro PL:', err);
+            alert('No se pudo mover: ' + (err && err.message ? err.message : err));
+        });
+    }
+
     function actualizarResumenMoverPL() {
+        pintarHistorialMoverPL();
+        const plAct = document.getElementById('inpMovPL').value.trim().toUpperCase();
+        if (plAct !== movPLCargado) { movPLCargado = plAct; movExcluidos = new Set(); }
+        pintarListaMoverPL(movModo === 'pl' && plAct ? escaneosActivosDePL(plAct) : []);
         const pl = document.getElementById('inpMovPL').value.trim().toUpperCase();
         const dest = document.getElementById('inpMovFila').value.trim().toUpperCase();
         const box = document.getElementById('movPLResumen');
@@ -2714,9 +2877,10 @@
         lista.forEach(x => { const f = x.fila || 'SIN FILA'; porFila[f] = (porFila[f] || 0) + 1; });
         const filasTxt = Object.keys(porFila).sort().map(f => f + ' (' + porFila[f] + ')').join(' · ');
         box.innerHTML = '<b style="color:var(--text-main)">📍 ' + pl + '</b> · ' + lista.length + ' folios · ' + bultos + ' bultos<br>Fila actual: <b style="color:var(--primary)">' + filasTxt + '</b>';
-        btn.textContent = 'Mover ' + lista.length;
+        btn.textContent = 'Mover ' + (movModo === 'pl' ? lista.filter(x => !movExcluidos.has(x.key)).length : lista.length);
     }
     function confirmarMoverPL() {
+        if (movModo === 'pl') { confirmarTrasladoPL(); return; }
         const inpPL = document.getElementById('inpMovPL');
         const inpF = document.getElementById('inpMovFila');
         const pl = inpPL.value.trim().toUpperCase();
@@ -2727,17 +2891,23 @@
         if (!lista.length) { playBeep(200); alert('No hay escaneos activos en el PL ' + pl + '.'); inpPL.focus(); return; }
 
         const nueva = FILA_PREFIJO_PIL + '-' + letra;
-        const aMover = lista.filter(x => (x.fila || '') !== nueva);
-        if (!aMover.length) { playBeep(200); alert('Todos los escaneos de ' + pl + ' ya están en ' + nueva + '.'); return; }
-        if (!confirm('¿Mover ' + aMover.length + ' escaneo(s) del PL ' + pl + ' a la fila ' + nueva + '?')) return;
+        const ZONA_FILAS = 'POSTERIOR - IL'; // única zona con filas
+        const aMover = lista.filter(x => (x.fila || '') !== nueva || !esZonaPosteriorIL(x.zona));
+        if (!aMover.length) { playBeep(200); alert('Todos los escaneos de ' + pl + ' ya están en ' + nueva + ' (' + ZONA_FILAS + ').'); return; }
+        if (!confirm('¿Mover ' + aMover.length + ' escaneo(s) del PL ' + pl + ' a la fila ' + nueva + ' (zona ' + ZONA_FILAS + ')?')) return;
 
         const ahora = obtenerFechaYHoraActual();
         const cambios = {};
         aMover.forEach(x => {
+            if (!esZonaPosteriorIL(x.zona)) {
+                cambios[x.key + '/zona'] = ZONA_FILAS;
+                cambios[x.key + '/zonaAnterior'] = x.zona || '';
+            }
             cambios[x.key + '/fila'] = nueva;
             cambios[x.key + '/filaAnterior'] = x.fila || '';
             cambios[x.key + '/filaMovidaPor'] = usuarioActivo;
             cambios[x.key + '/filaMovidaHora'] = ahora;
+            marcarMovimientoPL(cambios, x, ahora, (x.fila || 'SIN FILA') + ' → ' + nueva + ' (' + pl + ')');
         });
         const btn = document.getElementById('btnConfirmarMoverPL');
         btn.disabled = true;
@@ -2745,6 +2915,7 @@
             btn.disabled = false;
             playBeep(800);
             // El modal queda abierto para seguir moviendo más PL: se limpia el PL y se conserva la fila destino.
+            aplicarCambiosLocalesPL(cambios);
             inpPL.value = '';
             actualizarResumenMoverPL();
             inpPL.focus();
@@ -2876,7 +3047,6 @@
         if (modoValidarRutaActivo && !procesandoExclusividad) {
             procesandoExclusividad = true;
             if(document.getElementById('chkModoImprimir').checked) { document.getElementById('chkModoImprimir').checked = false; toggleModoImprimirLocal(); }
-            if(document.getElementById('chkModoEtiquetaFolio').checked) { document.getElementById('chkModoEtiquetaFolio').checked = false; toggleModoEtiquetaFolio(); }
             if(document.getElementById('chkControlSeguridad').checked) { document.getElementById('chkControlSeguridad').checked = false; toggleControlSeguridad(); }
             if(document.getElementById('chkEscaneoAgil').checked) { document.getElementById('chkEscaneoAgil').checked = false; toggleEscaneoAgil(); }
             procesandoExclusividad = false;
@@ -2894,6 +3064,13 @@
         const itemsDashboardRuta = document.querySelectorAll('.mod-ruta-item');
         const inp = document.getElementById('inpScan');
         const inpUbicVal = document.getElementById('inpUbic').value.toUpperCase().trim();
+
+        // Limpia el estado del escaneo anterior (p. ej. el cartel "SIN PROGRAMACIÓN").
+        if (!modoCDVESActivo) {
+            ['bloqueDispDia', 'bloqueDispSec', 'bloqueDispRuta'].forEach(id => document.getElementById(id).style.display = "");
+            document.getElementById('bloqueSinProgUnico').style.display = "none";
+            ['dispDia', 'dispSec', 'dispRuta'].forEach(id => document.getElementById(id).textContent = "-");
+        }
 
         // El panel "RESUMEN POR UBICACIÓN (SINCRO GENERAL)" (bloqueValidarRutaLocal)
         // solo debe verse en Modo Ruta y en CD VES (que activa este mismo
@@ -2918,6 +3095,7 @@
         inp.focus();
         sincronizarOpcionesCatSegunModo();
         actualizarVisibilidadZonaChips();
+        actualizarAgilRuta();
         if (modoValidarRutaActivo) programarVerificacionRutaRS();
     }
 
@@ -2975,6 +3153,7 @@
     }
 
     function toggleModoCDVES() {
+        setTimeout(actualizarAgilRuta, 0);
         const activando = document.getElementById('chkModoCDVES').checked;
 
         // Al activar, primero se pregunta si se escaneará con o sin base de datos.
@@ -3007,7 +3186,6 @@
         if (modoCDVESActivo && !procesandoExclusividad) {
             procesandoExclusividad = true;
             if(document.getElementById('chkModoImprimir').checked) { document.getElementById('chkModoImprimir').checked = false; toggleModoImprimirLocal(); }
-            if(document.getElementById('chkModoEtiquetaFolio').checked) { document.getElementById('chkModoEtiquetaFolio').checked = false; toggleModoEtiquetaFolio(); }
             if(document.getElementById('chkControlSeguridad').checked) { document.getElementById('chkControlSeguridad').checked = false; toggleControlSeguridad(); }
             if(document.getElementById('chkEscaneoAgil').checked) { document.getElementById('chkEscaneoAgil').checked = false; toggleEscaneoAgil(); }
             procesandoExclusividad = false;
@@ -3067,7 +3245,6 @@
             if(document.getElementById('chkModoValidarRuta').checked) { document.getElementById('chkModoValidarRuta').checked = false; toggleModoValidarRuta(); }
             if(document.getElementById('chkControlSeguridad').checked) { document.getElementById('chkControlSeguridad').checked = false; toggleControlSeguridad(); }
             if(document.getElementById('chkEscaneoAgil').checked) { document.getElementById('chkEscaneoAgil').checked = false; toggleEscaneoAgil(); }
-            if(document.getElementById('chkModoEtiquetaFolio').checked) { document.getElementById('chkModoEtiquetaFolio').checked = false; toggleModoEtiquetaFolio(); }
             procesandoExclusividad = false;
         }
 
@@ -3835,7 +4012,6 @@
             procesandoExclusividad = true;
             if(document.getElementById('chkModoValidarRuta').checked) { document.getElementById('chkModoValidarRuta').checked = false; toggleModoValidarRuta(); }
             if(document.getElementById('chkModoImprimir').checked) { document.getElementById('chkModoImprimir').checked = false; toggleModoImprimirLocal(); }
-            if(document.getElementById('chkModoEtiquetaFolio').checked) { document.getElementById('chkModoEtiquetaFolio').checked = false; toggleModoEtiquetaFolio(); }
             if(document.getElementById('chkEscaneoAgil').checked) { document.getElementById('chkEscaneoAgil').checked = false; toggleEscaneoAgil(); }
             procesandoExclusividad = false;
         }
@@ -3875,7 +4051,6 @@
             procesandoExclusividad = true;
             if(document.getElementById('chkModoValidarRuta').checked) { document.getElementById('chkModoValidarRuta').checked = false; toggleModoValidarRuta(); }
             if(document.getElementById('chkModoImprimir').checked) { document.getElementById('chkModoImprimir').checked = false; toggleModoImprimirLocal(); }
-            if(document.getElementById('chkModoEtiquetaFolio').checked) { document.getElementById('chkModoEtiquetaFolio').checked = false; toggleModoEtiquetaFolio(); }
             if(document.getElementById('chkControlSeguridad').checked) { document.getElementById('chkControlSeguridad').checked = false; toggleControlSeguridad(); }
             procesandoExclusividad = false;
         }
@@ -4477,13 +4652,6 @@
             actualizarUIRutaLocal();
         });
 
-        // Guías ya liquidadas y conservadas aunque se haya borrado el historial
-        rtdb.ref("liquidaciones_registro").on("value", (snap) => {
-            const n = new Set();
-            snap.forEach(c => { const v = c.val(); if (v && v.guia != null) n.add(String(v.guia)); });
-            liqPersistidasRF = n;
-        });
-
         rtdb.ref("escaneos_sender").on("value", (snapshot) => {
             const lista = [];
             snapshot.forEach((child) => {
@@ -4938,7 +5106,7 @@
 
     function buscarColumna(fila, palabras) {
         const key = Object.keys(fila).find(k => {
-            const kClean = limpiarTexto(k);
+            const kClean = limpiarTexto(k.normalize('NFD')); // "DÍA" cuenta como "DIA"
             return palabras.some(p => kClean.includes(p));
         });
         return key ? fila[key] : null;
@@ -5291,6 +5459,11 @@
         const inp = document.getElementById('inpScan');
         const cdvesSinBase = modoCDVESActivo && cdvesSinBaseActivo;
 
+        if (!modoCDVESActivo) {
+            actualizarDispRutaUI(coincidenciaLocal ? { dia: coincidenciaLocal.dia, ruta: coincidenciaLocal.ruta, sec: coincidenciaLocal.secuencia } : null);
+            document.getElementById('dispLast').textContent = val;
+        }
+
         if (!coincidenciaLocal && !forzarActivo && !cdvesSinBase) {
             mostrarModalRutaAlert('error', '❌ NO REGISTRADO', `El folio <b>${val}</b> no está mapeado en la base de datos de rutas.`, 4000);
             inp.value = ''; inp.focus();
@@ -5382,7 +5555,69 @@
         });
     }
 
+    // ======================================
+    // RUTA ENCONTRADA EN ESCANEO GENERAL
+    // Si la guía está en la Base General con día L,M,X,J,V,S, se pregunta antes
+    // de tomarla. NO = no se guarda nada.
+    // ======================================
+    let rutaEncontradaPendiente = null;
+    const DIAS_CON_RUTA = ['L','M','X','J','V','S','LUNES','MARTES','MIERCOLES','JUEVES','VIERNES','SABADO'];
+
+    function sinAcentos(v) { return String(v == null ? '' : v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase(); }
+
+    // Busca el día en las columnas DÍA o RUTA ("L", "LUNES", "L - 05"...) o un
+    // nombre de día completo en cualquier columna.
+    function diaDeRuta(fila) {
+        const claves = Object.keys(fila);
+        for (const k of claves.filter(k => /DIA|RUTA/.test(sinAcentos(k)))) {
+            const primero = sinAcentos(fila[k]).split(/[^A-Z]+/)[0];
+            if (DIAS_CON_RUTA.includes(primero)) return primero;
+        }
+        for (const k of claves) {
+            const v = sinAcentos(fila[k]);
+            if (v.length > 1 && DIAS_CON_RUTA.includes(v)) return v;
+        }
+        return '';
+    }
+
+    // Devuelve true si abrió el modal (el escaneo queda en espera).
+    function preguntarRutaEncontrada(val, encontrado, continuar) {
+        if (!encontrado || modoOperativo === 'sender') return false;
+        const dia = diaDeRuta(encontrado);
+        if (!dia) return false;
+
+        rutaEncontradaPendiente = { val, continuar };
+        const ruta = buscarColumna(encontrado, ["RUTA"]) || '-';
+        const sec = buscarColumna(encontrado, ["SECUENCIA", "SEC"]) || 'S/S';
+        document.getElementById('lblRutaEncGuia').textContent = val;
+        document.getElementById('lblRutaEncDia').textContent = DICCIONARIO_DIAS[dia] || dia;
+        document.getElementById('lblRutaEncDetalle').textContent = `Ruta ${ruta} · Sec. ${sec}`;
+        document.getElementById('modalRutaEncontrada').style.display = 'flex';
+        playBeep(300);
+        const inp = document.getElementById('inpScan');
+        inp.value = '';
+        inp.blur(); // así el Enter de otro escaneo no responde el modal
+        return true;
+    }
+
+    function resolverRutaEncontrada(tomar) {
+        const p = rutaEncontradaPendiente;
+        rutaEncontradaPendiente = null;
+        document.getElementById('modalRutaEncontrada').style.display = 'none';
+        const inp = document.getElementById('inpScan');
+        inp.value = '';
+        inp.focus();
+        if (!p) return;
+        if (tomar) p.continuar();
+        else mostrarToastEscaneoAgil(`🚫 NO TOMADO: ${p.val}`, "#ef4444");
+    }
+
     function continuarEscaneoNormalConCoincidencia(val, encontrado) {
+        if (preguntarRutaEncontrada(val, encontrado, () => aplicarEscaneoNormal(val, encontrado))) return;
+        aplicarEscaneoNormal(val, encontrado);
+    }
+
+    function aplicarEscaneoNormal(val, encontrado) {
         const inp = document.getElementById('inpScan');
         if (modoOperativo === 'sender') senderFilaCoincidencia = encontrado || null;
 
@@ -5421,10 +5656,132 @@
         }
     }
 
+    // ======================================
+    // CONSULTAR RUTA: solo muestra la ruta, no registra nada
+    // ======================================
+    let timerConsultaRuta = null;
+    const MODOS_QUE_REGISTRAN = ['chkModoValidarRuta', 'chkModoImprimir', 'chkControlSeguridad', 'chkEscaneoAgil', 'chkModoCDVES'];
+
+    function toggleConsultaRuta() {
+        const activo = document.getElementById('chkConsultaRuta').checked;
+        const inp = document.getElementById('inpScan');
+        if (activo) {
+            // Apaga los demás modos (CD VES primero, porque depende de Modo Ruta).
+            [...MODOS_QUE_REGISTRAN].reverse().forEach(id => {
+                const c = document.getElementById(id);
+                if (c.checked) { c.checked = false; c.dispatchEvent(new Event('change')); }
+            });
+        } else {
+            cerrarConsultaRuta();
+        }
+        inp.placeholder = activo ? "🔎 ESCANEE PARA CONSULTAR RUTA..." : "ESCANEÉ AQUÍ...";
+        inp.value = '';
+        inp.focus();
+    }
+
+    // Si se enciende cualquier otro modo, se apaga la consulta.
+    document.addEventListener('change', e => {
+        const chk = document.getElementById('chkConsultaRuta');
+        if (chk && chk.checked && e.target.checked && MODOS_QUE_REGISTRAN.includes(e.target.id)) {
+            chk.checked = false;
+            cerrarConsultaRuta();
+            document.getElementById('inpScan').placeholder = "ESCANEÉ AQUÍ...";
+        }
+    }, true);
+
+    function consultarRuta(val) {
+        // 1) Base de Ruta (carga vigente). 2) Si no está, base general.
+        let hallados = coincidenciasVigentesRF(val, '').map(b => ({ ruta: b.ruta, dia: b.dia, sec: b.secuencia }));
+        if (!hallados.some(h => h.ruta)) {
+            hallados = db.filter(i => limpiarTexto(buscarColumna(i, ["GUIA", "SEGUIMIENTO", "TRACKING"])) === val)
+                .map(i => ({ ruta: buscarColumna(i, ["RUTA"]), dia: buscarColumna(i, ["DIA"]), sec: buscarColumna(i, ["SECUENCIA", "SEC"]) }));
+        }
+        hallados = hallados.filter(h => h.ruta && !String(h.ruta).toUpperCase().startsWith('SIN PROG'));
+
+        const rutas = [...new Set(hallados.map(h => String(h.ruta)))];
+        const hay = rutas.length > 0;
+        const color = hay ? '#10b981' : '#f59e0b';
+        document.getElementById('cajaConsultaRuta').style.borderColor = color;
+        document.getElementById('tituloConsultaRuta').textContent = val;
+        const txt = document.getElementById('rutaConsultaRuta');
+        txt.textContent = hay ? rutas.join(' / ') : 'SIN PROGRAMACIÓN';
+        txt.style.color = color;
+        document.getElementById('detalleConsultaRuta').textContent =
+            hallados.map(h => `Día: ${h.dia || '-'}  ·  Sec: ${h.sec || '-'}`).filter((v, i, a) => a.indexOf(v) === i).join('\n');
+        document.getElementById('modalConsultaRuta').style.display = 'flex';
+        playBeep(hay ? 800 : 300);
+
+        clearTimeout(timerConsultaRuta);
+        timerConsultaRuta = setTimeout(cerrarConsultaRuta, 2000);
+    }
+
+    function cerrarConsultaRuta() {
+        clearTimeout(timerConsultaRuta);
+        document.getElementById('modalConsultaRuta').style.display = 'none';
+        document.getElementById('inpScan').focus();
+    }
+
+    // ===== ESCANEO ÁGIL DENTRO DE MODO RUTA =====
+    // Paso 1: guía. Paso 2: PL (va al campo Zona). Luego se ejecuta el mismo
+    // procesarEscaneo de siempre, así se aplican todas las reglas de Modo Ruta.
+    let agilRutaGuia = null;       // guía esperando su PL
+    let agilRutaConPL = false;     // true solo durante el paso 2
+    function agilRutaActivo() {
+        return modoValidarRutaActivo && !modoCDVESActivo && document.getElementById('chkAgilRuta').checked;
+    }
+    function actualizarAgilRuta() {
+        const chkF = document.getElementById('chkModoForzar');
+        const sinForzar = modoValidarRutaActivo && !modoCDVESActivo;
+        chkF.disabled = sinForzar;
+        if (sinForzar && chkF.checked) { chkF.checked = false; toggleModoForzar(); }
+        const filaF = chkF.closest('.menu-toggle-row');
+        if (filaF) filaF.style.opacity = sinForzar ? '0.45' : '';
+        document.getElementById('rowAgilRuta').style.display = (modoValidarRutaActivo && !modoCDVESActivo) ? 'flex' : 'none';
+        if (!agilRutaActivo()) { agilRutaGuia = null; document.getElementById('modalAgilRutaPL').style.display = 'none'; }
+    }
+    function pedirPLAgilRuta(valOriginal, ruta) {
+        agilRutaGuia = valOriginal;
+        document.getElementById('txtAgilRutaGuia').textContent = limpiarCodigo(valOriginal);
+        document.getElementById('txtAgilRutaRuta').textContent = ruta;
+        const campo = document.getElementById('inpAgilRutaPL');
+        campo.value = '';
+        document.getElementById('modalAgilRutaPL').style.display = 'flex';
+        playBeep(300);
+        campo.focus();
+    }
+    function confirmarAgilRutaPL() {
+        const campo = document.getElementById('inpAgilRutaPL');
+        const pl = limpiarCodigo(campo.value);
+        if (!agilRutaGuia) { cancelarAgilRuta(); return; }
+        if (!esUbicacionAgil(pl)) {
+            playBeep(200);
+            if (pl) mostrarToastEscaneoAgil('❌ CÓDIGO INVÁLIDO: debe empezar con PL, EST o XD', '#ef4444');
+            campo.value = ''; campo.focus();
+            return;
+        }
+        const guia = agilRutaGuia;
+        cancelarAgilRuta();
+        document.getElementById('inpZona').value = pl;
+        sincronizarZonasRapidas();
+        document.getElementById('inpScan').value = guia;
+        agilRutaConPL = true;
+        try { procesarEscaneo(); } finally { agilRutaConPL = false; }
+    }
+    function cancelarAgilRuta() {
+        agilRutaGuia = null;
+        document.getElementById('modalAgilRutaPL').style.display = 'none';
+        const inp = document.getElementById('inpScan');
+        inp.value = '';
+        inp.focus();
+    }
+
     function procesarEscaneo() {
         const inp = document.getElementById('inpScan');
         const valOriginal = inp.value;
         if (!valOriginal.trim()) { inp.value = ''; inp.focus(); return; }
+
+        // Hay un folio esperando SÍ/NO: no se aceptan escaneos nuevos.
+        if (rutaEncontradaPendiente) { inp.value = ''; inp.blur(); playBeep(200); return; }
 
         // ESCANEO ÁGIL: si el escáner manda la ubicación al campo principal en
         // vez de caer directo en el campo del modal (por ejemplo códigos que
@@ -5440,6 +5797,21 @@
             return;
         }
         
+        // Ágil en ruta: el PL llegó al campo principal en vez del modal.
+        if (agilRutaGuia && agilRutaActivo()) {
+            inp.value = '';
+            document.getElementById('inpAgilRutaPL').value = valOriginal;
+            confirmarAgilRutaPL();
+            return;
+        }
+
+        // CONSULTAR RUTA: sale antes de cualquier registro.
+        if (document.getElementById('chkConsultaRuta').checked) {
+            inp.value = ''; inp.focus();
+            consultarRuta(limpiarCodigo(valOriginal));
+            return;
+        }
+
         if (!validarRastreo(valOriginal)) { 
             mostrarModalRastreoIncorrecto(); 
             inp.value = ''; inp.focus(); 
@@ -5447,16 +5819,8 @@
         }
 
         const val = limpiarCodigo(valOriginal);
-        const forzarActivo = document.getElementById('chkModoForzar').checked;
-
-        // MODO ETIQUETA FOLIO: se pregunta RET / DEV / nada y se imprime.
-        // Si ya hay un folio esperando respuesta, se ignora el nuevo escaneo.
-        if (modoEtiquetaFolioActivo) {
-            inp.value = '';
-            if (folioEtiquetaPendiente) { playBeep(200); return; }
-            abrirModalEtiquetaFolio(val);
-            return;
-        }
+        // En Modo Ruta manda la Base de Ruta cargada: no se puede forzar.
+        const forzarActivo = document.getElementById('chkModoForzar').checked && !(modoValidarRutaActivo && !modoCDVESActivo);
 
         if (modoControlSeguridadActivo) {
             procesarEscaneoControlSeguridad(val);
@@ -5579,9 +5943,21 @@
 
             // Ruta ya escaneada en un turno anterior: preguntar volver a escanear / agregar faltantes.
             if (verificarReescaneoRuta(valOriginal, rutaActualTarget, jornadaActual)) { inp.value = ''; return; }
+
+            if (agilRutaActivo() && !agilRutaConPL) {
+                inp.value = '';
+                if (esUbicacionAgil(val)) {
+                    playBeep(200);
+                    mostrarToastEscaneoAgil(`⚠️ ${val} es una UBICACIÓN. Escanea primero la GUÍA`, '#ef4444');
+                    inp.focus();
+                    return;
+                }
+                pedirPLAgilRuta(valOriginal, rutaActualTarget);
+                return;
+            }
             const rutaEnAgregar = rutaEnModoAgregarRF(rutaActualTarget);
 
-            if (zonaActivaTarget.startsWith('PL')) {
+            if (esUbicacionAgil(zonaActivaTarget)) {
                 const zonaDuplicada = scans.find(e => 
                     e.zona === zonaActivaTarget && 
                     e.ubic !== rutaActualTarget && 
@@ -5600,6 +5976,10 @@
             
             if(idxDup !== -1) {
                 inp.value = '';
+                if (!modoCDVESActivo) {
+                    actualizarDispRutaUI(scans[idxDup]);
+                    document.getElementById('dispLast').textContent = val;
+                }
                 abrirModalDup(scans[idxDup], { dia: scans[idxDup].dia, ruta: scans[idxDup].ruta, sec: scans[idxDup].sec });
                 return;
             }
@@ -5680,6 +6060,11 @@
     // ubicación/zona/categoría fijas, así que se abre su modal de siempre y
     // NO se pide ubicación por el paso 2 del Escaneo Ágil.
     function continuarGuiaEscaneoAgilConCoincidencia(val, encontrado) {
+        if (preguntarRutaEncontrada(val, encontrado, () => aplicarGuiaEscaneoAgil(val, encontrado))) return;
+        aplicarGuiaEscaneoAgil(val, encontrado);
+    }
+
+    function aplicarGuiaEscaneoAgil(val, encontrado) {
         const inp = document.getElementById('inpScan');
         const info = {
             dia: encontrado ? buscarColumna(encontrado, ["DIA"]) : null,
@@ -6044,75 +6429,6 @@
         }, 500);
     }
 
-    // ======================================
-    // MODO ETIQUETA FOLIO
-    // Escaneas el folio -> pregunta si agregar RET, DEV o nada -> imprime
-    // la etiqueta con el CÓDIGO DE BARRAS (Code 128) y el folio debajo.
-    // ======================================
-    function toggleModoEtiquetaFolio() {
-        modoEtiquetaFolioActivo = document.getElementById('chkModoEtiquetaFolio').checked;
-
-        if (modoEtiquetaFolioActivo && !procesandoExclusividad) {
-            procesandoExclusividad = true;
-            if(document.getElementById('chkModoValidarRuta').checked) { document.getElementById('chkModoValidarRuta').checked = false; toggleModoValidarRuta(); }
-            if(document.getElementById('chkModoImprimir').checked) { document.getElementById('chkModoImprimir').checked = false; toggleModoImprimirLocal(); }
-            if(document.getElementById('chkControlSeguridad').checked) { document.getElementById('chkControlSeguridad').checked = false; toggleControlSeguridad(); }
-            if(document.getElementById('chkEscaneoAgil').checked) { document.getElementById('chkEscaneoAgil').checked = false; toggleEscaneoAgil(); }
-            procesandoExclusividad = false;
-        }
-
-        const inp = document.getElementById('inpScan');
-        if (modoEtiquetaFolioActivo) {
-            inp.placeholder = "🏷️ ESCANEE EL FOLIO PARA ETIQUETA...";
-        } else {
-            folioEtiquetaPendiente = null;
-            document.getElementById('modalEtiquetaFolio').style.display = 'none';
-            if (!procesandoExclusividad) inp.placeholder = "ESCANEÉ AQUÍ...";
-        }
-        inp.value = '';
-        inp.focus();
-    }
-
-    function abrirModalEtiquetaFolio(folio) {
-        folioEtiquetaPendiente = folio;
-        document.getElementById('txtEtiquetaFolio').textContent = folio;
-        document.getElementById('modalEtiquetaFolio').style.display = 'flex';
-        playBeep(200);
-    }
-
-    function cerrarModalEtiquetaFolio() {
-        document.getElementById('modalEtiquetaFolio').style.display = 'none';
-        folioEtiquetaPendiente = null;
-        const inp = document.getElementById('inpScan');
-        inp.value = '';
-        inp.focus();
-    }
-
-    function elegirSufijoEtiquetaFolio(sufijo) {
-        const folio = folioEtiquetaPendiente;
-        if (!folio) { cerrarModalEtiquetaFolio(); return; }
-        // RET va ADELANTE del folio; DEV va ATRÁS; sin nada = solo el folio.
-        const texto = sufijo === 'RET' ? 'RET' + folio : (sufijo === 'DEV' ? folio + 'DEV' : folio);
-        document.getElementById('modalEtiquetaFolio').style.display = 'none';
-        folioEtiquetaPendiente = null;
-
-        const zpl = generarZPLEtiquetaFolio(texto);
-        enviarZPLaImpresora(zpl);
-
-        contadorEtiquetasOperarioSesion++;
-        const elCant = document.getElementById('cantEtiquetasOperario');
-        if (elCant) elCant.textContent = contadorEtiquetasOperarioSesion;
-        const elLast = document.getElementById('dispLast');
-        if (elLast) elLast.textContent = texto;
-        showToast();
-
-        setTimeout(() => {
-            const inp = document.getElementById('inpScan');
-            inp.value = '';
-            inp.focus();
-        }, 300);
-    }
-
     // Estimación (en módulos) del ancho de un Code 128 en modo automático de
     // Zebra: los tramos de 4+ dígitos van en subset C (2 dígitos por símbolo),
     // el resto en subset B. 35 módulos = inicio + verificador + paro.
@@ -6124,42 +6440,6 @@
             else simbolos += p.length;
         });
         return 35 + 11 * simbolos;
-    }
-
-    // Etiqueta: código de barras Code 128 centrado + folio (texto) debajo.
-    // Usa el mismo tamaño de etiqueta configurado en el panel (ancho x alto).
-    function generarZPLEtiquetaFolio(texto) {
-        const anchoMM = parseFloat(localStorage.getItem('labelWidthMM')) || 50;
-        const altoMM = parseFloat(localStorage.getItem('labelHeightMM')) || 50;
-        const W = mmADots(anchoMM);
-        const H = mmADots(altoMM);
-
-        const margen = Math.max(6, Math.round(Math.min(W, H) * 0.03));
-        const anchoInterior = W - margen * 2;
-
-        const modulos = estimarModulosCode128(texto);
-        // Grosor del módulo: el mayor que quepa (1 a 4 dots) con un 4% de holgura.
-        const w = Math.max(1, Math.min(4, Math.floor(anchoInterior / (modulos * 1.04))));
-        const anchoBarras = Math.min(anchoInterior, modulos * w);
-        const xBarras = margen + Math.max(0, Math.floor((anchoInterior - anchoBarras) / 2));
-
-        const altoBarras = Math.round(H * 0.50);
-        const fTxt = ajustarFuenteAAncho(texto, Math.round(H * 0.14), anchoInterior, 14);
-        const hueco = Math.round(H * 0.05);
-        const bloque = altoBarras + hueco + fTxt;
-        const yBarras = Math.max(margen, Math.round((H - bloque) / 2));
-        const yTexto = yBarras + altoBarras + hueco;
-
-        return `
-^XA
-^CI28
-^PW${W}
-^LL${H}
-^BY${w},3,${altoBarras}
-^FO${xBarras},${yBarras}^BCN,${altoBarras},N,N,N,A^FD${texto}^FS
-^FO${margen},${yTexto}^A0N,${fTxt},${fTxt}^FB${anchoInterior},1,0,C^FD${texto}^FS
-^XZ
-`.trim();
     }
 
     // Etiqueta "R": solo la letra R grande y centrada. Cada pulsación manda UN
@@ -6484,7 +6764,7 @@
         const code = limpiarCodigo(codigoOriginal);
         if (!code) return false;
         
-        if (document.getElementById('chkModoForzar').checked || modoValidarRutaActivo || modoImpresionActivo || modoEtiquetaFolioActivo || (modoControlSeguridadActivo && cdvModo === 'CDVES')) return true;
+        if (document.getElementById('chkModoForzar').checked || modoValidarRutaActivo || modoImpresionActivo || (modoControlSeguridadActivo && cdvModo === 'CDVES')) return true;
         
         if (code.startsWith("PL")) return true;
         if (modoEscaneoAgilActivo && esUbicacionAgil(code)) return true;
@@ -6532,35 +6812,12 @@
 
     document.getElementById('inpScan').onkeypress = (e) => { if (e.key === 'Enter') procesarEscaneo(); };
 
-    // ======================================
-    // LIQUIDACIÓN EN ESCANEO GENERAL
-    // Si el seguimiento está en la Base de Ruta y su carga fue en una jornada
-    // anterior a la actual (el folio salió a ruta y regresó), se pregunta si
-    // se guarda con "RET" adelante o con "DEV" al final. El registro conserva
-    // el código original en guiaOriginal para que REVERSA siga reconociéndolo.
-    // ======================================
-    let liqPendienteRF = null;
-
+    // Utilidades de fecha y ruta para la Base de Ruta
     function fechaJornadaRF(d) {
         const j = obtenerJornadaLogica(d).split('_')[0];
         const p = j.split('/').map(Number);
         return { txt: j, dia: Math.round(Date.UTC(p[2], p[1] - 1, p[0]) / 86400000) };
     }
-
-    let reconocimientoActivo = true;
-    function toggleReconocer() {
-        reconocimientoActivo = document.getElementById('chkReconocer').checked;
-        try { localStorage.setItem('reconocerAuto', reconocimientoActivo ? '1' : '0'); } catch (e) {}
-        document.getElementById('inpScan').focus();
-    }
-    (function () {
-        try {
-            if (localStorage.getItem('reconocerAuto') === '0') {
-                reconocimientoActivo = false;
-                document.getElementById('chkReconocer').checked = false;
-            }
-        } catch (e) {}
-    })();
 
     function normRutaRF(v) { return String(v == null ? '' : v).trim().toUpperCase(); }
     function fechaLoteRF(r) {
@@ -6589,53 +6846,7 @@
         return new Set(top.map(b => normRutaRF(b.ruta))).size === 1 ? [top[0]] : top;
     }
 
-    // Una guía solo se liquida UNA vez: si ya existe un registro de liquidación
-    // (marca RET/DEV o bandera liquidada), los escaneos posteriores se guardan
-    // como inventario normal y no vuelven a pasar por la liquidación.
-    let liqPersistidasRF = new Set();
-    function yaLiquidadaRF(guia) {
-        if (liqPersistidasRF.has(String(guia))) return true;
-        return scans.some(s => s && (s.guia === guia || s.guiaOriginal === guia) && (s.liquidada || s.marca));
-    }
-
-    function obtenerLiquidacionRF(guia) {
-        if (!reconocimientoActivo) return null;
-        if (yaLiquidadaRF(guia)) return null;
-        try {
-            const cargas = (baseDatosRutaNube || []).filter(r => r && r.seguimiento === guia && fechaLoteRF(r));
-            if (!cargas.length) return null;
-            const jHoy = fechaJornadaRF(new Date());
-            let mejor = null, mejorJ = null;
-            cargas.forEach(r => {
-                const jc = fechaJornadaRF(new Date(fechaLoteRF(r)));
-                if (jHoy.dia - jc.dia >= 1 && (!mejor || fechaLoteRF(r) > fechaLoteRF(mejor))) { mejor = r; mejorJ = jc; }
-            });
-            if (!mejor) return null;
-            return { carga: mejorJ.txt, dias: jHoy.dia - mejorJ.dia, ruta: mejor.ruta || '-' };
-        } catch (e) { return null; }
-    }
-
-    function abrirModalLiquidacionRF(guia, datos, onGuardado, liq) {
-        liqPendienteRF = { guia, datos, onGuardado };
-        document.getElementById('lblLiqRFGuia').textContent = guia;
-        document.getElementById('lblLiqRFRet').textContent = 'RET' + guia;
-        document.getElementById('lblLiqRFDev').textContent = guia + 'DEV';
-        document.getElementById('lblLiqRFInfo').textContent = `Cargado en Base Ruta el ${liq.carga} (hace ${liq.dias} día${liq.dias > 1 ? 's' : ''}) · Ruta ${liq.ruta}`;
-        document.getElementById('modalLiquidacionRF').style.display = 'flex';
-        playBeep(300);
-        document.getElementById('inpScan').value = '';
-    }
-
-    function resolverLiquidacionRF(marca) {
-        const p = liqPendienteRF;
-        liqPendienteRF = null;
-        document.getElementById('modalLiquidacionRF').style.display = 'none';
-        if (!p) return;
-        if (marca === 'CANCELAR') { document.getElementById('inpScan').focus(); return; }
-        guardarRegistroGeneralRF(p.guia, p.datos, marca, p.onGuardado, true);
-    }
-
-    function guardarRegistroGeneralRF(guia, d, marca, onGuardado, liquidada = false) {
+    function guardarRegistroGeneralRF(guia, d, marca, onGuardado) {
         const guiaFinal = marca === 'RET' ? 'RET' + guia : (marca === 'DEV' ? guia + 'DEV' : guia);
         const nuevo = {
             guia: guiaFinal,
@@ -6653,7 +6864,6 @@
         };
         if (d.fila) nuevo.fila = d.fila;
         if (marca) { nuevo.guiaOriginal = guia; nuevo.marca = marca; }
-        if (liquidada) nuevo.liquidada = true;
         if (modoOperativo === 'sender') {
             nuevo.sender = true;
             nuevo.senderModo = 'SIN_BASE';
@@ -6709,12 +6919,7 @@
                 forzado: document.getElementById('chkModoForzar').checked
             };
             if (requiereFila) datos.fila = valorFilaPIL();
-            const liq = obtenerLiquidacionRF(guia);
-            if (liq) {
-                abrirModalLiquidacionRF(guia, datos, onGuardado, liq);
-            } else {
-                guardarRegistroGeneralRF(guia, datos, '', onGuardado);
-            }
+            guardarRegistroGeneralRF(guia, datos, '', onGuardado);
         }
     }
 
@@ -6743,9 +6948,9 @@
         // Seguridad, Ágil o CD VES), se oculta.
         const hayModoEspecialActivo =
             document.getElementById('chkModoForzar').checked ||
+            document.getElementById('chkConsultaRuta').checked ||
             modoValidarRutaActivo ||
             modoImpresionActivo ||
-            modoEtiquetaFolioActivo ||
             modoControlSeguridadActivo ||
             modoEscaneoAgilActivo ||
             modoCDVESActivo;
@@ -7583,11 +7788,11 @@
     }
 
     function elegirModoOperativo(modo) {
-        // Sender: antes de entrar se pregunta si se escaneará con o sin base de datos.
+        // Sender entra directo: usa el último tipo elegido; con base solo si hay base de ruta cargada.
+        // El tipo se cambia desde el menú de Sender ("Cambiar tipo de escaneo").
         if (modo === 'sender' && !senderTipoConfirmado) {
-            document.getElementById('modalElegirModo').style.display = 'none';
-            abrirModalSenderTipo();
-            return;
+            senderTipo = (senderTipoPreferido !== 'SIN_BASE' && baseDatosRutaNube.length > 0) ? 'CON_BASE' : 'SIN_BASE';
+            senderTipoConfirmado = true;
         }
         if (modo !== 'sender') { senderTipoConfirmado = false; senderRestaurarForzar(); }
         modoOperativo = modo;
@@ -7624,6 +7829,7 @@
     // =====================================================================
     let senderTipo = 'CON_BASE';
     let senderTipoConfirmado = false;
+    let senderTipoPreferido = null;   // lo último que eligió el usuario en "Cambiar tipo de escaneo"
     let senderForzarPrevio = null;
 
     function senderEsc(v) {
@@ -7653,6 +7859,7 @@
             return;
         }
         senderTipo = tipo;
+        senderTipoPreferido = tipo;
         senderTipoConfirmado = true;
         document.getElementById('modalSenderTipo').style.display = 'none';
         elegirModoOperativo('sender');
@@ -8984,8 +9191,8 @@
     const MODOS = [
         ['chkModoValidarRuta', 'Ruta', 'truck'], ['chkControlSeguridad', 'Validar', 'shield'],
         ['chkEscaneoAgil', 'Escaneo ágil', 'zap'], ['chkModoImprimir', 'Imprimir', 'printer'],
-        ['chkModoEtiquetaFolio', 'Etiqueta folio', 'tag'], ['chkModoCDVES', 'CD VES', 'warehouse'],
-        ['chkModoForzar', 'Forzar', 'lock', true]
+        ['chkModoCDVES', 'CD VES', 'warehouse'],
+        ['chkConsultaRuta', 'Consultar ruta', 'truck'], ['chkModoForzar', 'Forzar', 'lock', true]
     ];
     let firma = '';
     function iniciales(u) {
