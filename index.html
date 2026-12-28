@@ -651,6 +651,67 @@
         .sub-ubic-nums .n b { display:block; font-size:16px; font-weight:900; color:var(--text-main); font-variant-numeric:tabular-nums; }
         .sub-ubic-nums .n span { font-size:9px; font-weight:700; text-transform:uppercase; color:var(--text-muted); letter-spacing:.05em; }
         .sender-tipo-aviso { display:none; margin-bottom:12px; padding:10px; border-radius:10px; background:rgba(239,68,68,0.12); color:#ef4444; font-size:12px; font-weight:700; line-height:1.4; }
+        /* ===== ÚLTIMA ETIQUETA (MODO IMPRIMIR) ===== */
+        .ue-card { display: none; grid-column: 1 / -1; background: var(--card-bg); border: 2px solid var(--print-color); border-radius: var(--radius-lg); overflow: hidden; text-align: center; }
+        .dashboard-compact.imprimiendo > .stat-card-mini { display: none !important; }
+        .dashboard-compact.imprimiendo > .ue-card { display: block; }
+        .ue-card[data-estado="sinprog"] { border-color: var(--warning); }
+        .ue-head { display: flex; justify-content: space-between; gap: 10px; padding: 9px 14px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 700; color: var(--text-muted); }
+        .ue-head b { color: var(--print-color); font-size: 16px; }
+        .ue-ruta { padding: 14px 12px; font-size: clamp(28px, 7vw, 52px); font-weight: 900; line-height: 1.1; color: var(--text-main); overflow-wrap: anywhere; }
+        .ue-card[data-estado="espera"] .ue-ruta { font-size: 20px; color: var(--text-muted); }
+        .ue-card[data-estado="sinprog"] .ue-ruta { color: var(--warning); }
+        .ue-datos { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid var(--border); }
+        .ue-datos div { padding: 8px 4px; min-width: 0; }
+        .ue-datos div + div { border-left: 1px solid var(--border); }
+        .ue-datos span { display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); }
+        .ue-datos b { font-size: 18px; color: var(--text-main); overflow-wrap: anywhere; }
+        .ue-code { padding: 8px; border-top: 1px solid var(--border); font-size: 14px; font-weight: 700; letter-spacing: .5px; color: var(--text-main); word-break: break-all; }
+        .ue-code:empty { display: none; }
+
+        #rowCamposImp { display: none; align-items: center; gap: 8px; margin: 8px 0; font-size: 13px; font-weight: 700; color: var(--text-main); cursor: pointer; }
+        .dashboard-compact.imprimiendo ~ .scan-box #rowCamposImp { display: flex; }
+        .dashboard-compact.imprimiendo ~ .scan-box:not(.con-campos) :is(.form-row, .fila-row, .zona-chips-toggle-wrap) { display: none !important; }
+        /* Lo impreso se guarda como IMPRESO COLD: "Opción" no se usa en este modo. */
+        .dashboard-compact.imprimiendo ~ .scan-box #inpCat { display: none; }
+
+        /* ===== MODO ÁGIL ACTIVADO ===== */
+        .scan-box.agil-on { border: 3px solid #7c3aed; }
+        .scan-box.agil-on #rowAgilRuta { background: #6d28d9; color: #fff !important; padding: 10px 12px; border-radius: var(--radius-md); }
+        .scan-box.agil-on .main-input { border-color: #7c3aed; }
+
+        /* ===== CONSULTAR RUTA ===== */
+        #panelConsultaRuta { display: none; margin-top: 10px; }
+        body.consultando #panelConsultaRuta { display: block; }
+        body.consultando .dashboard-compact, body.consultando #panelUltimosPL,
+        body.consultando .scan-box :is(.form-row, .fila-row, .zona-chips-toggle-wrap) { display: none !important; }
+        .cr-card { --cr: var(--success); overflow: hidden; text-align: center; background: var(--card-bg); border: 2px solid var(--cr); border-radius: var(--radius-lg); }
+        .cr-card[data-estado="sinprog"] { --cr: var(--warning); }
+        .cr-card[data-estado="error"] { --cr: var(--danger); }
+        .cr-card[data-estado="espera"] { --cr: var(--border); }
+        .cr-card[data-estado="espera"] .cr-head { color: var(--text-muted); }
+        .cr-card[data-estado="espera"] .cr-body { display: none; }
+        .cr-hist-titulo { margin: 12px 0 6px; font-size: 12px; font-weight: 700; color: var(--text-muted); }
+        .cr-hist { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; margin-bottom: 4px; border: 1px solid var(--border); border-left: 4px solid var(--success); border-radius: var(--radius-md); font-size: 13px; color: var(--text-main); }
+        .cr-hist span { word-break: break-all; }
+        .cr-hist b { text-align: right; }
+        .cr-hist[data-estado="sinprog"] { border-left-color: var(--warning); }
+        .cr-hist[data-estado="error"] { border-left-color: var(--danger); }
+        .cr-head { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; background: var(--cr); color: #0f172a; font-size: 14px; font-weight: 800; }
+        .cr-card[data-estado="error"] .cr-head { background: #dc2626; color: #fff; }
+        .cr-head .ico { width: 22px; height: 22px; }
+        .cr-body { padding: 20px 18px 16px; }
+        .cr-ruta { font-size: 36px; font-weight: 900; line-height: 1.15; color: var(--text-main); overflow-wrap: anywhere; }
+        .cr-card[data-estado="error"] .cr-ruta { font-size: 24px; color: var(--danger); }
+        .cr-datos { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; border: 1px solid var(--border); border-radius: var(--radius-md); }
+        .cr-datos + .cr-datos { margin-top: 8px; }
+        .cr-datos div { padding: 9px 6px; min-width: 0; }
+        .cr-datos div + div { border-left: 1px solid var(--border); }
+        .cr-datos span, .cr-code span { display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); }
+        .cr-datos b { display: block; font-size: 18px; color: var(--text-main); overflow-wrap: anywhere; }
+        .cr-nota { margin-top: 8px; font-size: 13px; color: var(--text-muted); }
+        .cr-code { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--border); }
+        .cr-code b { display: block; font-size: 14px; letter-spacing: .5px; color: var(--text-main); word-break: break-all; }
     </style>
 </head>
 <body>
@@ -1402,6 +1463,16 @@
 <div class="main-content">
     
     <div class="dashboard-compact">
+        <div id="cardUltimaEtq" class="ue-card" data-estado="espera" role="status" aria-live="polite">
+            <div class="ue-head"><span id="ueEstado">Última etiqueta</span><span>Emitidas: <b id="ueTotal">0</b></span></div>
+            <div id="ueRuta" class="ue-ruta">Escanee para imprimir</div>
+            <div class="ue-datos">
+                <div><span>Día</span><b id="ueDia">-</b></div>
+                <div><span>Secuencia</span><b id="ueSec">-</b></div>
+                <div><span>Hora</span><b id="ueHora">-</b></div>
+            </div>
+            <div class="ue-code" id="ueGuia"></div>
+        </div>
         <div class="stat-card-mini oculta-en-cdves" id="bloqueDispDia"><div class="stat-label-mini">Día</div><div id="dispDia" class="stat-value-mini">-</div></div>
         <div class="stat-card-mini oculta-en-cdves" id="bloqueDispSec"><div class="stat-label-mini">Secuencia</div><div id="dispSec" class="stat-value-mini">-</div></div>
         <div class="stat-card-mini oculta-en-cdves" id="bloqueDispRuta" style="grid-column: span 2;"><div class="stat-label-mini">Ruta Asignada</div><div id="dispRuta" class="stat-value-mini" style="font-size:14px;">-</div></div>
@@ -1420,12 +1491,30 @@
     <div class="scan-box">
         <label id="rowAgilRuta" style="display:none; align-items:center; gap:8px; margin-bottom:8px; font-size:13px; font-weight:800; color:var(--text-main); cursor:pointer;">
             <input type="checkbox" id="chkAgilRuta" onchange="actualizarAgilRuta(); document.getElementById('inpScan').focus();">
-            Escaneo ágil en ruta (guía y luego PL / EST / XD)
+            <span id="txtAgilRuta">Escaneo ágil en ruta (guía y luego PL / EST / XD)</span>
         </label>
         <div class="input-group">
             <input type="text" id="inpScan" class="main-input" placeholder="ESCANEÉ AQUÍ..." autofocus autocomplete="off">
             <button class="btn-manual" onclick="procesarEscaneo()">✓</button>
         </div>
+        <div id="panelConsultaRuta">
+            <div id="cajaConsultaRuta" class="cr-card" data-estado="espera" role="status" aria-live="assertive">
+                <div class="cr-head">
+                    <svg class="ico" aria-hidden="true"><use id="iconoConsultaRuta" href="#i-search"/></svg>
+                    <span id="estadoConsultaRuta"></span>
+                </div>
+                <div class="cr-body">
+                    <div id="rutaConsultaRuta" class="cr-ruta"></div>
+                    <div id="detalleConsultaRuta"></div>
+                    <div class="cr-code"><span>Código leído</span><b id="tituloConsultaRuta"></b></div>
+                </div>
+            </div>
+            <div id="histConsultaRuta"></div>
+        </div>
+        <label id="rowCamposImp">
+            <input type="checkbox" id="chkCamposImp" onchange="toggleCamposImpresion()">
+            Usar cantidad, ubicación y zona
+        </label>
         <div class="form-row">
             <input type="number" id="inpBultos" value="1" title="Bultos">
             <input type="text" id="inpUbic" placeholder="Ubicación">
@@ -1835,14 +1924,6 @@
             <button onclick="senderEjecutarReimpresion()" style="flex:1; background: var(--print-color); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 800;">✓ REIMPRIMIR</button>
             <button onclick="senderCerrarReimprimir()" style="flex:1; background: var(--bg); color: var(--text-main); border: 1px solid var(--border); padding: 10px; border-radius: 8px; font-weight: 800;">CANCELAR</button>
         </div>
-    </div>
-</div>
-
-<div id="modalConsultaRuta" class="modal modal-blur" style="z-index: 6050;" onclick="cerrarConsultaRuta()">
-    <div id="cajaConsultaRuta" class="modal-content" style="max-width: 360px; text-align: center; border: 3px solid var(--primary);">
-        <div id="tituloConsultaRuta" style="font-size: 13px; font-weight: 900; color: var(--text-muted);"></div>
-        <div id="rutaConsultaRuta" style="font-size: 32px; font-weight: 900; margin: 8px 0; word-break: break-word;"></div>
-        <div id="detalleConsultaRuta" style="font-size: 13px; font-weight: 700; color: var(--text-muted); white-space: pre-line;"></div>
     </div>
 </div>
 
@@ -3250,6 +3331,8 @@
 
         const elItemPrint = document.querySelectorAll('.mod-print-item');
         const inp = document.getElementById('inpScan');
+
+        document.querySelector('.dashboard-compact').classList.toggle('imprimiendo', modoImpresionActivo);
 
         if (modoImpresionActivo) {
             elItemPrint.forEach(el => el.style.display = "block");
@@ -5129,6 +5212,7 @@
     function ejecutarReimpresion() {
         if(guiaAReimprimir) {
             ejecutarImpresionFisicaEtiqueta(guiaAReimprimir.dia, guiaAReimprimir.guia, guiaAReimprimir.ruta, guiaAReimprimir.sec);
+            mostrarUltimaEtiqueta(guiaAReimprimir, 'reimpresa');
             showToast();
         }
         cerrarModalReimprimir();
@@ -5403,6 +5487,35 @@
         document.getElementById('inpScan').focus();
     }
 
+    function mostrarUltimaEtiqueta(r, estado) {
+        const poner = (id, v) => document.getElementById(id).textContent = v;
+        const sinProg = estado === 'sinprog';
+        document.getElementById('cardUltimaEtq').dataset.estado = estado;
+        poner('ueEstado', sinProg ? '⚠️ Último escaneo: no se imprimió' : (estado === 'reimpresa' ? 'Etiqueta reimpresa' : 'Última etiqueta impresa'));
+        poner('ueRuta', sinProg ? 'SIN PROGRAMACIÓN' : (r.ruta || '-'));
+        poner('ueDia', sinProg ? '-' : (r.dia || '-'));
+        poner('ueSec', r.sec || '-');
+        poner('ueHora', new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' }));
+        poner('ueGuia', r.guia);
+        poner('ueTotal', contadorEtiquetasOperarioSesion);
+    }
+
+    function toggleCamposImpresion() {
+        const chk = document.getElementById('chkCamposImp');
+        chk.closest('.scan-box').classList.toggle('con-campos', chk.checked);
+        document.getElementById('inpScan').focus();
+    }
+
+    // Con los campos ocultos se guardan los valores por defecto.
+    function datosCamposImpresion() {
+        if (!document.getElementById('chkCamposImp').checked) return { bul: 1, ubic: "-", zona: "-" };
+        return {
+            bul: parseInt(document.getElementById('inpBultos').value) || 1,
+            ubic: document.getElementById('inpUbic').value.toUpperCase() || "-",
+            zona: document.getElementById('inpZona').value.toUpperCase() || "-"
+        };
+    }
+
     function continuarImpresionConCoincidencia(val, coincidenciaRutaBase, forzarActivo) {
         const inp = document.getElementById('inpScan');
 
@@ -5412,9 +5525,7 @@
                 dia: coincidenciaRutaBase ? coincidenciaRutaBase.dia : "S/P",
                 ruta: coincidenciaRutaBase ? coincidenciaRutaBase.ruta : "FORZADO",
                 sec: coincidenciaRutaBase ? coincidenciaRutaBase.secuencia : "S/S",
-                bul: parseInt(document.getElementById('inpBultos').value) || 1,
-                ubic: document.getElementById('inpUbic').value.toUpperCase() || "-",
-                zona: document.getElementById('inpZona').value.toUpperCase() || "-",
+                ...datosCamposImpresion(),
                 cat: "IMPRESO COLD",
                 hora: obtenerFechaYHoraActual(),
                 forzado: forzarActivo || !coincidenciaRutaBase,
@@ -5428,6 +5539,7 @@
 
                 contadorEtiquetasOperarioSesion++;
                 document.getElementById('cantEtiquetasOperario').textContent = contadorEtiquetasOperarioSesion;
+                mostrarUltimaEtiqueta(registroValido, 'impresa');
 
                 showToast();
                 inp.value = ""; inp.focus();
@@ -5438,9 +5550,7 @@
                 dia: "SIN PROGRAMACIÓN",
                 ruta: "SIN PROGRAMACIÓN",
                 sec: "S/S",
-                bul: parseInt(document.getElementById('inpBultos').value) || 1,
-                ubic: document.getElementById('inpUbic').value.toUpperCase() || "-",
-                zona: document.getElementById('inpZona').value.toUpperCase() || "-",
+                ...datosCamposImpresion(),
                 cat: "IMPRESO (SIN PROG)",
                 hora: obtenerFechaYHoraActual(),
                 forzado: false,
@@ -5449,6 +5559,7 @@
             };
 
             rtdb.ref("escaneos_compartidos").push(registroSinProg).then(() => {
+                mostrarUltimaEtiqueta(registroSinProg, 'sinprog');
                 mostrarModalSinProg(val);
                 inp.value = "";
             });
@@ -5659,7 +5770,6 @@
     // ======================================
     // CONSULTAR RUTA: solo muestra la ruta, no registra nada
     // ======================================
-    let timerConsultaRuta = null;
     const MODOS_QUE_REGISTRAN = ['chkModoValidarRuta', 'chkModoImprimir', 'chkControlSeguridad', 'chkEscaneoAgil', 'chkModoCDVES'];
 
     function toggleConsultaRuta() {
@@ -5671,10 +5781,9 @@
                 const c = document.getElementById(id);
                 if (c.checked) { c.checked = false; c.dispatchEvent(new Event('change')); }
             });
-        } else {
-            cerrarConsultaRuta();
         }
-        inp.placeholder = activo ? "🔎 ESCANEE PARA CONSULTAR RUTA..." : "ESCANEÉ AQUÍ...";
+        pintarModoConsulta(activo);
+        inp.placeholder = activo ? "ESCANEE PARA CONSULTAR RUTA..." : "ESCANEÉ AQUÍ...";
         inp.value = '';
         inp.focus();
     }
@@ -5684,12 +5793,21 @@
         const chk = document.getElementById('chkConsultaRuta');
         if (chk && chk.checked && e.target.checked && MODOS_QUE_REGISTRAN.includes(e.target.id)) {
             chk.checked = false;
-            cerrarConsultaRuta();
+            pintarModoConsulta(false);
             document.getElementById('inpScan').placeholder = "ESCANEÉ AQUÍ...";
         }
     }, true);
 
-    function consultarRuta(val) {
+    function consultarRuta(valOriginal) {
+        const val = limpiarCodigo(valOriginal);
+
+        // Mismas reglas que el escaneo normal: si no cumple, no se busca.
+        if (!validarRastreo(valOriginal)) {
+            mostrarResultadoConsulta('error', 'Verifique el escaneo', 'Código no válido', val || valOriginal.trim(),
+                '<div class="cr-nota">No cumple las reglas de escaneo. Vuelva a escanear la etiqueta.</div>');
+            return;
+        }
+
         // 1) Base de Ruta (carga vigente). 2) Si no está, base general.
         let hallados = coincidenciasVigentesRF(val, '').map(b => ({ ruta: b.ruta, dia: b.dia, sec: b.secuencia }));
         if (!hallados.some(h => h.ruta)) {
@@ -5698,27 +5816,62 @@
         }
         hallados = hallados.filter(h => h.ruta && !String(h.ruta).toUpperCase().startsWith('SIN PROG'));
 
-        const rutas = [...new Set(hallados.map(h => String(h.ruta)))];
-        const hay = rutas.length > 0;
-        const color = hay ? '#10b981' : '#f59e0b';
-        document.getElementById('cajaConsultaRuta').style.borderColor = color;
-        document.getElementById('tituloConsultaRuta').textContent = val;
-        const txt = document.getElementById('rutaConsultaRuta');
-        txt.textContent = hay ? rutas.join(' / ') : 'SIN PROGRAMACIÓN';
-        txt.style.color = color;
-        document.getElementById('detalleConsultaRuta').textContent =
-            hallados.map(h => `Día: ${h.dia || '-'}  ·  Sec: ${h.sec || '-'}`).filter((v, i, a) => a.indexOf(v) === i).join('\n');
-        document.getElementById('modalConsultaRuta').style.display = 'flex';
-        playBeep(hay ? 800 : 300);
+        if (!hallados.length) {
+            mostrarResultadoConsulta('sinprog', 'Sin programación', 'Sin ruta', val,
+                '<div class="cr-nota">El código es válido, pero no figura en ninguna ruta.</div>');
+            return;
+        }
 
-        clearTimeout(timerConsultaRuta);
-        timerConsultaRuta = setTimeout(cerrarConsultaRuta, 2000);
+        const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const rutas = [...new Set(hallados.map(h => String(h.ruta)))];
+        const filas = [...new Set(hallados.map(h =>
+            `<div class="cr-datos"><div><span>Día</span><b>${esc(h.dia || '-')}</b></div><div><span>Secuencia</span><b>${esc(h.sec || '-')}</b></div></div>`))];
+        mostrarResultadoConsulta('ok', rutas.length > 1 ? 'Figura en varias rutas' : 'Ruta encontrada', rutas.join(' / '), val, filas.join(''));
     }
 
-    function cerrarConsultaRuta() {
-        clearTimeout(timerConsultaRuta);
-        document.getElementById('modalConsultaRuta').style.display = 'none';
-        document.getElementById('inpScan').focus();
+    let historialConsultas = [];  // la actual + 3 anteriores
+
+    function mostrarResultadoConsulta(estado, titulo, principal, codigo, detalleHtml) {
+        document.getElementById('cajaConsultaRuta').dataset.estado = estado;
+        document.getElementById('iconoConsultaRuta').setAttribute('href', { ok: '#i-okc', sinprog: '#i-warn', error: '#i-xc' }[estado]);
+        document.getElementById('estadoConsultaRuta').textContent = titulo;
+        document.getElementById('rutaConsultaRuta').textContent = principal;
+        document.getElementById('tituloConsultaRuta').textContent = codigo;
+        document.getElementById('detalleConsultaRuta').innerHTML = detalleHtml;
+        playBeep({ ok: 800, sinprog: 300, error: 200 }[estado]);
+
+        historialConsultas.unshift({ estado, principal, codigo });
+        historialConsultas = historialConsultas.slice(0, 4);
+        pintarHistorialConsultas();
+    }
+
+    function pintarHistorialConsultas() {
+        const cont = document.getElementById('histConsultaRuta');
+        cont.textContent = '';
+        const anteriores = historialConsultas.slice(1);
+        if (!anteriores.length) return;
+        const nuevo = (tag, clase, texto) => {
+            const el = document.createElement(tag);
+            el.className = clase; el.textContent = texto;
+            return el;
+        };
+        cont.appendChild(nuevo('div', 'cr-hist-titulo', 'Consultas anteriores'));
+        anteriores.forEach(c => {
+            const fila = nuevo('div', 'cr-hist', '');
+            fila.dataset.estado = c.estado;
+            fila.append(nuevo('span', '', c.codigo), nuevo('b', '', c.principal));
+            cont.appendChild(fila);
+        });
+    }
+
+    // Muestra u oculta la vista de consulta; siempre empieza limpia.
+    function pintarModoConsulta(activo) {
+        document.body.classList.toggle('consultando', activo);
+        historialConsultas = [];
+        pintarHistorialConsultas();
+        document.getElementById('cajaConsultaRuta').dataset.estado = 'espera';
+        document.getElementById('iconoConsultaRuta').setAttribute('href', '#i-search');
+        document.getElementById('estadoConsultaRuta').textContent = 'Escanee un paquete. No se registra nada.';
     }
 
     // ===== ESCANEO ÁGIL DENTRO DE MODO RUTA =====
@@ -5737,7 +5890,19 @@
         const filaF = chkF.closest('.menu-toggle-row');
         if (filaF) filaF.style.opacity = sinForzar ? '0.45' : '';
         document.getElementById('rowAgilRuta').style.display = (modoValidarRutaActivo && !modoCDVESActivo) ? 'flex' : 'none';
+        pintarAgilRuta();
         if (!agilRutaActivo()) { agilRutaGuia = null; document.getElementById('modalAgilRutaPL').style.display = 'none'; }
+    }
+    function pintarAgilRuta() {
+        const on = agilRutaActivo();
+        const inp = document.getElementById('inpScan');
+        document.getElementById('rowAgilRuta').closest('.scan-box').classList.toggle('agil-on', on);
+        document.getElementById('txtAgilRuta').textContent = on
+            ? '⚡ MODO ÁGIL ACTIVADO: guía y luego PL / EST / XD'
+            : 'Escaneo ágil en ruta (guía y luego PL / EST / XD)';
+        const aviso = 'MODO ÁGIL: ESCANEE LA GUÍA';
+        if (on) inp.placeholder = aviso;
+        else if (inp.placeholder === aviso) inp.placeholder = 'ESCANEÉ AQUÍ...';
     }
     function pedirPLAgilRuta(valOriginal, ruta) {
         agilRutaGuia = valOriginal;
@@ -5808,7 +5973,7 @@
         // CONSULTAR RUTA: sale antes de cualquier registro.
         if (document.getElementById('chkConsultaRuta').checked) {
             inp.value = ''; inp.focus();
-            consultarRuta(limpiarCodigo(valOriginal));
+            consultarRuta(valOriginal);
             return;
         }
 
